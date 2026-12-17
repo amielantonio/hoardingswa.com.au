@@ -1,0 +1,2 @@
+/* Same Tailwind + tokens as the front end, so the editor canvas matches. */
+@import "../styles/app.css";

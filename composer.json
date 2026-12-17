@@ -1,0 +1,48 @@
+{
+    "name": "amielantonio/accio-wp",
+    "description": "Hoardings website",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "repositories": [
+        {
+        "type": "composer",
+        "url": "https://wpackagist.org",
+        "only": ["wpackagist-plugin/*", "wpackagist-theme/*"]
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "composer/installers": "^2.3",
+        "wpackagist-plugin/advanced-google-recaptcha": "*",
+        "wpackagist-plugin/akismet": "*",
+        "wpackagist-plugin/limit-login-attempts-reloaded": "*",
+        "wpackagist-plugin/ninja-forms": "*",
+        "wpackagist-plugin/secure-custom-fields": "*",
+        "wpackagist-plugin/simple-history": "*",
+        "wpackagist-plugin/updraftplus": "*",
+        "wpackagist-plugin/wordfence": "*",
+        "wpackagist-plugin/wp-mail-logging": "*",
+        "wpackagist-plugin/wp-mail-smtp": "*",
+        "wpackagist-plugin/wordpress-seo": "*"
+    },
+    "require-dev": {
+        "wpackagist-plugin/query-monitor": "*"
+    },
+    "extra": {
+        "installer-paths": {
+        "wp-content/mu-plugins/{$name}/": ["type:wordpress-muplugin"],
+        "wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
+        "wp-content/themes/{$name}/": ["type:wordpress-theme"]
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true,
+        "allow-plugins": {
+        "composer/installers": true
+        }
+    },
+    "scripts": {
+        "plugins:outdated": "composer outdated --direct"
+    }
+}

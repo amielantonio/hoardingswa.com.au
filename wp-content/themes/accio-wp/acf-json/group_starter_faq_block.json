@@ -1,0 +1,26 @@
+{
+  "key": "group_starter_faq_block",
+  "title": "Block: FAQ",
+  "fields": [
+    { "key": "field_starter_faq_heading", "label": "Heading", "name": "heading", "type": "text" },
+    {
+      "key": "field_starter_faq_items",
+      "label": "Items",
+      "name": "items",
+      "type": "repeater",
+      "layout": "block",
+      "button_label": "Add question",
+      "sub_fields": [
+        { "key": "field_starter_faq_question", "label": "Question", "name": "question", "type": "text", "parent_repeater": "field_starter_faq_items" },
+        { "key": "field_starter_faq_answer", "label": "Answer", "name": "answer", "type": "wysiwyg", "toolbar": "basic", "media_upload": 0, "parent_repeater": "field_starter_faq_items" }
+      ]
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/faq" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1766000000
+}

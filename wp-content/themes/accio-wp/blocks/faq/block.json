@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/faq",
+  "title": "FAQ",
+  "description": "Collapsible questions and answers, powered by a Vue island.",
+  "category": "text",
+  "icon": "editor-help",
+  "keywords": ["faq", "accordion", "questions"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "spacing": { "margin": true, "padding": true }
+  }
+}

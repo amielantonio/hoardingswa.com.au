@@ -1,0 +1,93 @@
+# ------------------------------------------------------------
+# Secrets & environment
+# ------------------------------------------------------------
+wp-config.php
+.env
+.env.*
+!.env.example
+
+# ------------------------------------------------------------
+# WordPress core (managed outside this repo)
+# Remove this block if you commit core files.
+# ------------------------------------------------------------
+/wp-admin/
+/wp-includes/
+/wp-*.php
+!/wp-config-sample.php
+/xmlrpc.php
+/index.php
+/license.txt
+/readme.html
+
+# ------------------------------------------------------------
+# wp-content: ignore everything, then allow what we own
+# ------------------------------------------------------------
+/wp-content/*
+!/wp-content/index.php
+!/wp-content/mu-plugins/
+!/wp-content/plugins/
+!/wp-content/themes/
+
+# mu-plugins: fully tracked (site-specific code lives here)
+/wp-content/mu-plugins/**/node_modules/
+/wp-content/mu-plugins/**/vendor/
+
+# plugins: managed by Composer / WPackagist, so ignored.
+# To track a custom plugin, whitelist it below (example included).
+/wp-content/plugins/*
+!/wp-content/plugins/index.php
+# !/wp-content/plugins/my-custom-plugin/
+
+# themes: only our theme is tracked, not bundled defaults
+/wp-content/themes/*
+!/wp-content/themes/index.php
+!/wp-content/themes/accio-wp/
+
+# ------------------------------------------------------------
+# Composer
+# ------------------------------------------------------------
+/vendor/
+# composer.lock is intentionally tracked
+
+# ------------------------------------------------------------
+# Node / Vite build output (theme and any custom plugin)
+# ------------------------------------------------------------
+node_modules/
+dist/
+hot
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ------------------------------------------------------------
+# Runtime / generated data
+# ------------------------------------------------------------
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+/wp-content/backups/
+/wp-content/updraft/
+/wp-content/wflogs/
+/wp-content/ai1wm-backups/
+/wp-content/debug.log
+/wp-content/object-cache.php
+/wp-content/advanced-cache.php
+/wp-content/db.php
+/wp-content/languages/
+*.log
+*.sql
+*.sql.gz
+*.zip
+
+# ------------------------------------------------------------
+# OS / editor noise
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.swp
+*~
