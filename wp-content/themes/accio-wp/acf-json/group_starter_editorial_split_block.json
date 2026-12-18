@@ -1,0 +1,100 @@
+{
+  "key": "group_starter_editorial_split_block",
+  "title": "Block: Editorial Split",
+  "fields": [
+    {
+      "key": "field_starter_editorial_split_style_variant",
+      "label": "Style",
+      "name": "style_variant",
+      "type": "button_group",
+      "required": 1,
+      "choices": {
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "default_value": "light",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_editorial_split_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text",
+      "instructions": "Small uppercase label shown in the left column.",
+      "maxlength": 60
+    },
+    {
+      "key": "field_starter_editorial_split_heading",
+      "label": "Heading",
+      "name": "heading",
+      "type": "text",
+      "required": 1
+    },
+    {
+      "key": "field_starter_editorial_split_description",
+      "label": "Description",
+      "name": "description",
+      "type": "wysiwyg",
+      "tabs": "all",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 0
+    },
+    {
+      "key": "field_starter_editorial_split_cta",
+      "label": "Button",
+      "name": "cta",
+      "type": "link",
+      "instructions": "Optional. Outlined on the dark style, dark on the light style.",
+      "return_format": "array"
+    },
+    {
+      "key": "field_starter_editorial_split_supporting_content",
+      "label": "Supporting content",
+      "name": "supporting_content",
+      "type": "repeater",
+      "instructions": "Optional. Shown under the introduction.",
+      "layout": "block",
+      "min": 0,
+      "max": 0,
+      "button_label": "Add content",
+      "sub_fields": [
+        {
+          "key": "field_starter_editorial_split_supporting_content_content",
+          "label": "Content",
+          "name": "content",
+          "type": "wysiwyg",
+          "tabs": "all",
+          "toolbar": "full",
+          "media_upload": 0,
+          "delay": 1,
+          "parent_repeater": "field_starter_editorial_split_supporting_content"
+        }
+      ]
+    },
+    {
+      "key": "field_starter_editorial_split_supporting_columns",
+      "label": "Supporting content columns",
+      "name": "supporting_columns",
+      "type": "select",
+      "choices": {
+        "1": "1 Column",
+        "2": "2 Columns"
+      },
+      "default_value": "2",
+      "return_format": "value",
+      "allow_null": 0,
+      "multiple": 0,
+      "ui": 0
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/editorial-split" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1797552000
+}

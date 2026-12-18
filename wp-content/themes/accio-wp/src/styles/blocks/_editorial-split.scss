@@ -1,0 +1,218 @@
+// Editorial Split block: blocks/editorial-split/render.php + src/frontend/components/EditorialSplit.vue
+// One block, two looks: .editorial-split--light and .editorial-split--dark.
+// Colours come from the brand tokens in src/styles/_base.scss.
+//
+// Layout (desktop), measured across the full width inside the 5vw side padding:
+//
+//   | eyebrow ............ |          | heading / description / button ...... |
+//   |                      | supporting content (two columns) ......... |      |
+//   0%                   ~32%       ~41%                                      100%
+//
+// .editorial-split__content (the Vue island) is display: contents, so its children
+// sit straight on the container grid: the heading column, and the supporting
+// content starting further left than the heading.
+
+$es-tablet: 1024px;
+$es-mobile: 720px;
+
+.editorial-split {
+  --es-bg: var(--white);
+  --es-heading: var(--yellow);
+  --es-text: var(--dark-gray);
+  --es-strong: var(--black);
+  --es-eyebrow: var(--dark-gray);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  margin-block: 0;
+  padding: 112px 5vw 96px;
+  background-color: var(--es-bg);
+  color: var(--es-text);
+
+  &--dark {
+    --es-bg: var(--charcoal);
+    --es-heading: var(--white);
+    --es-text: rgb(255 255 255 / 0.6);
+    --es-strong: var(--white);
+    --es-eyebrow: rgb(255 255 255 / 0.45);
+  }
+
+  // Three tracks: eyebrow | gutter (where supporting content starts) | content.
+  &__container {
+    display: grid;
+    grid-template-columns: minmax(0, 32fr) minmax(0, 9fr) minmax(0, 59fr);
+    align-items: start;
+  }
+
+  &__eyebrow {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+    // Lines the label up with the top of the heading's capitals.
+    padding-top: 0.75em;
+    color: var(--es-eyebrow);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__content {
+    display: contents;
+  }
+
+  &__heading,
+  &__description,
+  &__actions {
+    grid-column: 3;
+  }
+
+  &__heading {
+    margin: 0;
+    color: var(--es-heading);
+    font-size: clamp(2.5rem, 4.7vw, 6rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.08em;
+    overflow-wrap: break-word;
+  }
+
+  &__description {
+    max-width: 47.5rem;
+    margin-top: 36px;
+    font-size: 17px;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 40px;
+  }
+
+  // Starts in the gutter track, left of the heading.
+  &__supporting {
+    grid-column: 2 / 4;
+    display: grid;
+    gap: 32px 64px;
+    max-width: 55rem;
+    margin-top: 80px;
+    color: var(--es-strong);
+
+    &--cols-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &--cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__supporting-item {
+    font-size: 17px;
+    line-height: 1.55;
+
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+      margin: 0 0 12px;
+      color: inherit;
+      font-size: var(--font-size-h5);
+      line-height: 1.25;
+    }
+  }
+
+  // Rich text from the WYSIWYG fields: tidy outer margins and links.
+  &__description,
+  &__supporting-item {
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    a:not([class]) {
+      color: inherit;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  // Tablet: keep two columns, give the content more room.
+  @media (max-width: $es-tablet) {
+    padding-block: 96px 80px;
+
+    &__container {
+      grid-template-columns: minmax(0, 24fr) minmax(0, 6fr) minmax(0, 70fr);
+    }
+
+    &__heading {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    &__description,
+    &__supporting-item {
+      font-size: 16px;
+    }
+
+    &__supporting {
+      gap: 28px 40px;
+      margin-top: 64px;
+    }
+  }
+
+  // Mobile: everything stacks in one column.
+  @media (max-width: $es-mobile) {
+    padding-block: 72px 64px;
+
+    &__container {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    &__eyebrow {
+      grid-row: auto;
+      margin-bottom: 20px;
+      padding-top: 0;
+    }
+
+    &__heading,
+    &__description,
+    &__actions,
+    &__supporting {
+      grid-column: 1;
+    }
+
+    &__heading {
+      font-size: clamp(2.25rem, 10vw, 3rem);
+      letter-spacing: -0.05em;
+    }
+
+    &__description {
+      margin-top: 24px;
+    }
+
+    &__actions {
+      margin-top: 32px;
+    }
+
+    &__supporting,
+    &__supporting--cols-2 {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: 48px;
+    }
+  }
+}
+
+// Editor hint when the heading is empty.
+.editorial-split-placeholder {
+  padding: 24px;
+  border: 1px dashed currentColor;
+}

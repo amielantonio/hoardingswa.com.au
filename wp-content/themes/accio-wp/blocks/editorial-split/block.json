@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/editorial-split",
+  "title": "Editorial Split",
+  "description": "Reusable editorial two-column content section.",
+  "category": "design",
+  "icon": "align-pull-right",
+  "keywords": ["editorial", "split", "intro", "section", "eyebrow"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "html": false
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {
+        "style_variant": "light",
+        "eyebrow": "About us",
+        "heading": "A short, confident statement.",
+        "description": "<p>An introductory paragraph that sets up the section.</p>",
+        "_style_variant": "field_starter_editorial_split_style_variant",
+        "_eyebrow": "field_starter_editorial_split_eyebrow",
+        "_heading": "field_starter_editorial_split_heading",
+        "_description": "field_starter_editorial_split_description"
+      }
+    }
+  }
+}
