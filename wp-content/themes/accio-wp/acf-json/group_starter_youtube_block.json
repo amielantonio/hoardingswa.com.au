@@ -1,0 +1,143 @@
+{
+  "key": "group_starter_youtube_block",
+  "title": "Block: YouTube Video",
+  "fields": [
+    {
+      "key": "field_starter_youtube_tab_video",
+      "label": "Video",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_starter_youtube_video",
+      "label": "YouTube video",
+      "name": "video",
+      "type": "text",
+      "instructions": "Paste the YouTube link or the video ID (e.g. https://youtu.be/dQw4w9WgXcQ or dQw4w9WgXcQ).",
+      "placeholder": "https://www.youtube.com/watch?v=..."
+    },
+    {
+      "key": "field_starter_youtube_title",
+      "label": "Video title",
+      "name": "title",
+      "type": "text",
+      "instructions": "Read out by screen readers. Defaults to \"YouTube video\"."
+    },
+    {
+      "key": "field_starter_youtube_background",
+      "label": "Background",
+      "name": "background",
+      "type": "button_group",
+      "choices": { "dark": "Dark", "light": "Light" },
+      "default_value": "dark",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_youtube_index",
+      "label": "Section number",
+      "name": "index",
+      "type": "text",
+      "instructions": "Shown large at the bottom left, e.g. 03. Leave empty to hide.",
+      "maxlength": 4
+    },
+    {
+      "key": "field_starter_youtube_aspect_ratio",
+      "label": "Aspect ratio",
+      "name": "aspect_ratio",
+      "type": "select",
+      "choices": {
+        "16-9": "16:9 (widescreen)",
+        "21-9": "21:9 (cinematic)",
+        "4-3": "4:3",
+        "1-1": "1:1 (square)",
+        "9-16": "9:16 (Shorts / vertical)"
+      },
+      "default_value": "16-9",
+      "return_format": "value",
+      "allow_null": 0,
+      "multiple": 0,
+      "ui": 0
+    },
+    {
+      "key": "field_starter_youtube_tab_player",
+      "label": "Player options",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_starter_youtube_autoplay",
+      "label": "Autoplay",
+      "name": "autoplay",
+      "type": "true_false",
+      "message": "Start playing when the page loads (always muted: browsers block autoplay with sound)",
+      "default_value": 0,
+      "ui": 1
+    },
+    {
+      "key": "field_starter_youtube_mute",
+      "label": "Muted",
+      "name": "mute",
+      "type": "true_false",
+      "message": "Start with the sound off",
+      "default_value": 0,
+      "ui": 1,
+      "conditional_logic": [[{ "field": "field_starter_youtube_autoplay", "operator": "!=", "value": "1" }]]
+    },
+    {
+      "key": "field_starter_youtube_loop",
+      "label": "Loop",
+      "name": "loop",
+      "type": "true_false",
+      "message": "Replay the video when it ends",
+      "default_value": 0,
+      "ui": 1
+    },
+    {
+      "key": "field_starter_youtube_controls",
+      "label": "Show controls",
+      "name": "controls",
+      "type": "true_false",
+      "message": "Show the YouTube player controls",
+      "default_value": 1,
+      "ui": 1
+    },
+    {
+      "key": "field_starter_youtube_start",
+      "label": "Start at",
+      "name": "start",
+      "type": "text",
+      "instructions": "Seconds or m:ss, e.g. 90 or 1:30.",
+      "placeholder": "0:00",
+      "wrapper": { "width": "50" }
+    },
+    {
+      "key": "field_starter_youtube_end",
+      "label": "End at",
+      "name": "end",
+      "type": "text",
+      "instructions": "Optional. Seconds or m:ss.",
+      "placeholder": "",
+      "wrapper": { "width": "50" }
+    },
+    {
+      "key": "field_starter_youtube_privacy",
+      "label": "Privacy-enhanced mode",
+      "name": "privacy",
+      "type": "true_false",
+      "message": "Use youtube-nocookie.com (no YouTube cookies until the video plays)",
+      "default_value": 1,
+      "ui": 1
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/youtube" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1797552000
+}

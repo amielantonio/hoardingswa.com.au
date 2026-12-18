@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/youtube",
+  "title": "YouTube Video",
+  "description": "A YouTube video in a framed section, with player options and a section number.",
+  "category": "design",
+  "icon": "video-alt3",
+  "keywords": ["youtube", "video", "embed", "player"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "html": false
+  }
+}

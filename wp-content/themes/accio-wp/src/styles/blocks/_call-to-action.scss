@@ -1,0 +1,104 @@
+// Call to Action block: blocks/call-to-action/render.php + src/frontend/components/CallToAction.vue
+// Background:  .call-to-action--bg-primary | --bg-light | --bg-dark
+// Font colour: .call-to-action--text-primary | --text-light | --text-dark
+//
+//   | Title, wrapping at ~55% of the width ....... |              [ Button  —> ] |
+//   | SUBTITLE                                     |                             |
+
+$cta-mobile: 720px;
+
+.call-to-action {
+  --cta-bg: var(--yellow);
+  --cta-text: var(--charcoal);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px 48px;
+  margin-block: 0;
+  padding: 75px 5vw;
+  background-color: var(--cta-bg);
+  color: var(--cta-text);
+
+  &--bg-primary {
+    --cta-bg: var(--yellow);
+  }
+
+  &--bg-light {
+    --cta-bg: var(--white);
+  }
+
+  &--bg-dark {
+    --cta-bg: var(--charcoal);
+  }
+
+  &--text-primary {
+    --cta-text: var(--yellow);
+  }
+
+  &--text-light {
+    --cta-text: var(--white);
+  }
+
+  &--text-dark {
+    --cta-text: var(--charcoal);
+  }
+
+  // The Vue island; its children sit straight on the flex row.
+  &__island {
+    display: contents;
+  }
+
+  &__text {
+    flex: 0 1 55%;
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 0;
+    color: inherit;
+    font-size: clamp(36px, 4vw, 60px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+
+  &__subtitle {
+    margin: 10px 0 0;
+    color: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__actions {
+    flex: none;
+  }
+
+  // The dark button keeps a yellow arrow, as in the design.
+  .btn--dark {
+    --btn-arrow-color: var(--yellow);
+  }
+
+  @media (max-width: $cta-mobile) {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: 64px;
+
+    &__text {
+      flex-basis: auto;
+    }
+  }
+}
+
+.call-to-action-placeholder {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--dark-gray);
+  color: var(--dark-gray);
+  font-size: 14px;
+}

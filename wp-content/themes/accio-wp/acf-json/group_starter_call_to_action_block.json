@@ -1,0 +1,69 @@
+{
+  "key": "group_starter_call_to_action_block",
+  "title": "Block: Call to Action",
+  "fields": [
+    {
+      "key": "field_starter_call_to_action_background",
+      "label": "Background",
+      "name": "background",
+      "type": "button_group",
+      "required": 1,
+      "choices": {
+        "primary": "Primary",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "default_value": "primary",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_call_to_action_text_color",
+      "label": "Font colour",
+      "name": "text_color",
+      "type": "button_group",
+      "required": 1,
+      "instructions": "Colour of the title and subtitle.",
+      "choices": {
+        "primary": "Primary",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "default_value": "dark",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_call_to_action_title",
+      "label": "Title",
+      "name": "title",
+      "type": "text",
+      "required": 1
+    },
+    {
+      "key": "field_starter_call_to_action_subtitle",
+      "label": "Subtitle",
+      "name": "subtitle",
+      "type": "text",
+      "instructions": "Optional. Small uppercase line under the title.",
+      "maxlength": 80
+    },
+    {
+      "key": "field_starter_call_to_action_cta",
+      "label": "Button",
+      "name": "cta",
+      "type": "link",
+      "instructions": "Optional. Button with arrow: dark on the Primary and Light backgrounds, yellow on Dark.",
+      "return_format": "array"
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/call-to-action" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1797638400
+}

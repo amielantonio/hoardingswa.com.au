@@ -1,0 +1,41 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/call-to-action",
+  "title": "Call to Action",
+  "description": "Full-width banner with a title, subtitle and a button with arrow.",
+  "category": "design",
+  "icon": "megaphone",
+  "keywords": ["cta", "call to action", "banner", "quote", "button"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "html": false
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {
+        "background": "primary",
+        "text_color": "dark",
+        "title": "Let’s Define The Boundary.",
+        "subtitle": "Your site. Properly secured.",
+        "_background": "field_starter_call_to_action_background",
+        "_text_color": "field_starter_call_to_action_text_color",
+        "_title": "field_starter_call_to_action_title",
+        "_subtitle": "field_starter_call_to_action_subtitle"
+      }
+    }
+  }
+}

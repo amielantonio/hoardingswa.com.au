@@ -1,0 +1,190 @@
+// YouTube Video block: blocks/youtube/render.php + src/frontend/components/YouTubePlayer.vue
+// Dark or light section with a framed player at the chosen aspect ratio.
+// The big section number reuses .fold-index (src/styles/blocks/_fold.scss).
+
+$yt-speed: 0.22s;
+
+.youtube-block {
+  --yt-bg: var(--charcoal);
+  --yt-frame-border: rgb(255 255 255 / 0.1);
+  --yt-index: rgb(255 255 255 / 0.12);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  margin-block: 0;
+  padding: 90px 5vw;
+  background-color: var(--yt-bg);
+
+  &--light {
+    --yt-bg: var(--white);
+    --yt-frame-border: rgb(28 28 28 / 0.1);
+    --yt-index: rgb(28 28 28 / 0.08);
+  }
+
+  // Room under the frame for the section number.
+  &--has-index {
+    padding-bottom: 130px;
+  }
+
+  .fold-index {
+    color: var(--yt-index);
+  }
+
+  // The frame keeps the aspect ratio; the player or empty state fills it.
+  &__frame {
+    box-sizing: border-box;
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid var(--yt-frame-border);
+    background-color: var(--black);
+
+    &--16-9 {
+      aspect-ratio: 16 / 9;
+    }
+
+    &--21-9 {
+      aspect-ratio: 21 / 9;
+    }
+
+    &--4-3 {
+      aspect-ratio: 4 / 3;
+    }
+
+    &--1-1 {
+      aspect-ratio: 1 / 1;
+    }
+
+    // Vertical videos: keep them a sensible size on wide screens.
+    &--9-16 {
+      aspect-ratio: 9 / 16;
+      max-width: min(100%, 480px);
+      margin-inline: auto;
+    }
+  }
+
+  &__player,
+  &__iframe,
+  &__poster,
+  &__empty {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__iframe {
+    display: block;
+    border: 0;
+  }
+
+  // Poster: a link (no-JS fallback) or a button (Vue).
+  &__poster {
+    display: block;
+    padding: 0;
+    border: 0;
+    background: var(--black);
+    cursor: pointer;
+
+    // Darkens slightly so the play button reads on bright thumbnails.
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgb(0 0 0 / 0.2);
+      transition: background-color $yt-speed;
+    }
+
+    &:hover::after,
+    &:focus-visible::after {
+      background: rgb(0 0 0 / 0.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--yellow);
+      outline-offset: -4px;
+    }
+  }
+
+  &__poster-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  // Yellow circle with a black triangle.
+  &__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 1;
+    width: 84px;
+    height: 84px;
+    border-radius: 50%;
+    background: var(--yellow);
+    transform: translate(-50%, -50%);
+    transition: transform $yt-speed;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 54%;
+      border-style: solid;
+      border-width: 13px 0 13px 22px;
+      border-color: transparent transparent transparent var(--black);
+      transform: translate(-50%, -50%);
+    }
+
+    .youtube-block__poster:hover &,
+    .youtube-block__poster:focus-visible & {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+  }
+
+  // No video yet: yellow glow from the top left fading into the dark frame.
+  &__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px;
+    background: linear-gradient(135deg, rgb(252 176 0 / 0.18) 0%, var(--black) 55%);
+    text-align: center;
+  }
+
+  &__empty-label {
+    margin: 0;
+    color: rgb(255 255 255 / 0.45);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__empty-title {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(1.125rem, 1rem + 0.6vw, 1.5rem);
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    padding-block: 64px;
+
+    &--has-index {
+      padding-bottom: 110px;
+    }
+
+    &__play {
+      width: 64px;
+      height: 64px;
+
+      &::before {
+        border-width: 10px 0 10px 17px;
+      }
+    }
+  }
+}

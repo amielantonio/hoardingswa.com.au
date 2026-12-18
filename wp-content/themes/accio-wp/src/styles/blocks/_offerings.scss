@@ -48,7 +48,7 @@ $offerings-speed: 0.22s;
   box-sizing: border-box;
   min-height: 190px;
   padding: 12px 0 0;
-  border-top: 1px solid rgb(119 119 119 / 0.3);
+  border-top: 3px solid rgb(119 119 119 / 0.3);
   color: var(--dark-gray);
   transition:
     border-color $offerings-speed,
@@ -63,7 +63,7 @@ $offerings-speed: 0.22s;
   &__title {
     margin: 0;
     color: inherit;
-    font-size: var(--font-size-h5);
+    font-size: var(--font-size-h3);
   }
 
   &__text {
@@ -83,14 +83,15 @@ $offerings-speed: 0.22s;
   color: inherit;
   font-size: 14px;
   font-weight: 600;
-  text-decoration-line: underline;
-  text-decoration-color: var(--v2-yellow, var(--yellow));
-  text-decoration-thickness: 2px;
-  text-underline-offset: 5px;
+  text-decoration: none;
+  // text-decoration-line: underline;
+  // text-decoration-color: var(--v2-yellow, var(--yellow));
+  // text-decoration-thickness: 2px;
+  // text-underline-offset: 5px;
 
   &:hover .offerings-link-arrow,
   &:focus-visible .offerings-link-arrow {
-    transform: translateX(8px);
+    transform: translateX(14px);
   }
 }
 
@@ -105,7 +106,7 @@ $offerings-speed: 0.22s;
   // Shaft, centred on the chevron's tip.
   > span {
     position: absolute;
-    top: 1px;
+    top: 5px;
     left: 0;
     right: 1px;
     height: 2px;
@@ -116,7 +117,7 @@ $offerings-speed: 0.22s;
   &::after {
     content: '';
     position: absolute;
-    top: -3px;
+    top: 1px;
     right: 0;
     width: 8px;
     height: 8px;
