@@ -27,7 +27,9 @@ const toggle = (i: number) => {
           @click="toggle(i)"
         >
           <span>{{ item.question }}</span>
-          <span aria-hidden="true" class="transition-transform" :class="{ 'rotate-45': open === i }">+</span>
+          <span aria-hidden="true" class="transition-transform" :class="{ 'rotate-45': open === i }"
+            >+</span
+          >
         </button>
       </h3>
       <div v-show="open === i" :id="`faq-panel-${i}`" class="px-5 pb-4" v-html="item.answer" />

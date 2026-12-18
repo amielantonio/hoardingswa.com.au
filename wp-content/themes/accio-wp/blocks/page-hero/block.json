@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/page-hero",
+  "title": "Page Hero",
+  "description": "Hero banner for inner pages. Edit it on each page's edit screen.",
+  "category": "design",
+  "icon": "cover-image",
+  "keywords": ["hero", "banner", "page header"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false,
+    "anchor": true
+  }
+}

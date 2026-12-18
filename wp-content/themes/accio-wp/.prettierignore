@@ -1,0 +1,9 @@
+dist/
+node_modules/
+vendor/
+# Block markup and theme.json are edited by WordPress; do not reformat.
+templates/
+parts/
+patterns/
+theme.json
+package-lock.json

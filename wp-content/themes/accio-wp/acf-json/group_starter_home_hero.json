@@ -1,0 +1,130 @@
+{
+  "key": "group_starter_home_hero",
+  "title": "Homepage: Above the fold",
+  "fields": [
+    {
+      "key": "field_starter_home_hero_full_screen",
+      "label": "Full screen",
+      "name": "home_hero_full_screen",
+      "type": "true_false",
+      "message": "Fill the whole screen height",
+      "default_value": 1,
+      "ui": 1
+    },
+    {
+      "key": "field_starter_home_hero_background_type",
+      "label": "Background",
+      "name": "home_hero_background_type",
+      "type": "button_group",
+      "choices": {
+        "image": "Image",
+        "color": "Colour"
+      },
+      "default_value": "image",
+      "return_format": "value",
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_home_hero_background_image",
+      "label": "Background image",
+      "name": "home_hero_background_image",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_starter_home_hero_background_type",
+            "operator": "==",
+            "value": "image"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "field_starter_home_hero_background_color",
+      "label": "Background colour",
+      "name": "home_hero_background_color",
+      "type": "color_picker",
+      "default_value": "#0f172a",
+      "enable_opacity": 0,
+      "return_format": "string",
+      "conditional_logic": [
+        [
+          {
+            "field": "field_starter_home_hero_background_type",
+            "operator": "==",
+            "value": "color"
+          }
+        ]
+      ]
+    },
+    {
+      "key": "field_starter_home_hero_title",
+      "label": "Title",
+      "name": "home_hero_title",
+      "type": "text",
+      "instructions": "Leave empty to use the site title."
+    },
+    {
+      "key": "field_starter_home_hero_subtitle",
+      "label": "Subtitle",
+      "name": "home_hero_subtitle",
+      "type": "textarea",
+      "rows": 2,
+      "new_lines": "",
+      "instructions": "Leave empty to use the site tagline."
+    },
+    {
+      "key": "field_starter_home_hero_buttons",
+      "label": "Buttons",
+      "name": "home_hero_buttons",
+      "type": "repeater",
+      "layout": "table",
+      "button_label": "Add button",
+      "min": 0,
+      "max": 0,
+      "sub_fields": [
+        {
+          "key": "field_starter_home_hero_button_link",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "return_format": "array",
+          "parent_repeater": "field_starter_home_hero_buttons"
+        },
+        {
+          "key": "field_starter_home_hero_button_style",
+          "label": "Style",
+          "name": "style",
+          "type": "select",
+          "choices": {
+            "primary": "Primary",
+            "secondary": "Secondary",
+            "outline": "Outline"
+          },
+          "default_value": "primary",
+          "return_format": "value",
+          "parent_repeater": "field_starter_home_hero_buttons"
+        }
+      ]
+    }
+  ],
+  "location": [
+    [
+      {
+        "param": "page_type",
+        "operator": "==",
+        "value": "front_page"
+      }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1766102400,
+  "description": "Shown on whichever page is set as the homepage (Settings > Reading)."
+}

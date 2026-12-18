@@ -26,7 +26,9 @@
         "wpackagist-plugin/wordpress-seo": "*"
     },
     "require-dev": {
-        "wpackagist-plugin/query-monitor": "*"
+        "wpackagist-plugin/query-monitor": "*",
+        "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+        "wp-coding-standards/wpcs": "^3.1"
     },
     "extra": {
         "installer-paths": {
@@ -39,10 +41,13 @@
         "optimize-autoloader": true,
         "sort-packages": true,
         "allow-plugins": {
-        "composer/installers": true
+            "composer/installers": true,
+            "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
     "scripts": {
-        "plugins:outdated": "composer outdated --direct"
+        "plugins:outdated": "composer outdated --direct",
+        "lint:php": "phpcs",
+        "lint:php:fix": "phpcbf"
     }
 }

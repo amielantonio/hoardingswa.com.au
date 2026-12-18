@@ -15,7 +15,8 @@ final class Blocks implements Module {
 	}
 
 	public function register_blocks(): void {
-		foreach ( glob( get_theme_file_path( 'blocks/*/block.json' ) ) ?: array() as $metadata ) {
+		$files = glob( get_theme_file_path( 'blocks/*/block.json' ) );
+		foreach ( is_array( $files ) ? $files : array() as $metadata ) {
 			register_block_type( dirname( $metadata ) );
 		}
 	}

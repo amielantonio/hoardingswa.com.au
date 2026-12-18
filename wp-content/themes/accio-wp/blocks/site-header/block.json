@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/site-header",
+  "title": "Site Header",
+  "description": "Fixed site header with logo and main navigation (Appearance > Menus, Primary navigation).",
+  "category": "theme",
+  "icon": "menu",
+  "keywords": ["header", "navigation", "menu"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false
+  }
+}

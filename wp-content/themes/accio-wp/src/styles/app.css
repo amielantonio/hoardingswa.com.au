@@ -7,8 +7,8 @@
  *  - Design tokens come from theme.json (single source of truth): Tailwind just
  *    points at the --wp--preset-- variables WordPress already outputs.
  */
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css";
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css';
 
 @theme inline {
   --color-*: initial;
@@ -16,6 +16,29 @@
   --color-ink: var(--wp--preset--color--ink);
   --color-primary: var(--wp--preset--color--primary);
   --color-muted: var(--wp--preset--color--muted);
+
+  /* Brand colours (defined in src/styles/_base.scss): text-yellow, bg-charcoal, border-gray ... */
+  --color-yellow: var(--yellow);
+  --color-gray: var(--gray);
+  --color-lighter-gray: var(--lighter-gray);
+  --color-charcoal: var(--charcoal);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-dark-gray: var(--dark-gray);
+  --color-info: var(--info);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+
+  /* Type scale: text-base, text-sm, text-h1 ... text-h6 */
+  --text-base: var(--font-size-base);
+  --text-sm: var(--font-size-sm);
+  --text-h1: var(--font-size-h1);
+  --text-h2: var(--font-size-h2);
+  --text-h3: var(--font-size-h3);
+  --text-h4: var(--font-size-h4);
+  --text-h5: var(--font-size-h5);
+  --text-h6: var(--font-size-h6);
 
   --font-sans: var(--wp--preset--font-family--sans);
 }

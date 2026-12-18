@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/button",
+  "title": "CTA Button",
+  "description": "A call-to-action link styled as a button.",
+  "category": "design",
+  "icon": "button",
+  "keywords": ["button", "cta", "link", "call to action"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "align": false,
+    "anchor": true,
+    "html": false,
+    "spacing": { "margin": true }
+  }
+}

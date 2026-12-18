@@ -2,5 +2,5 @@
  * wp-admin has its own styles, so Tailwind is prefixed here: use `tw:flex`, `tw:p-4`, ...
  * and Preflight is not loaded.
  */
-@import "tailwindcss/theme.css" layer(theme) prefix(tw);
-@import "tailwindcss/utilities.css" prefix(tw);
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' prefix(tw);

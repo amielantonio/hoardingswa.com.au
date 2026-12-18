@@ -19,7 +19,7 @@ final class Notices implements Module {
 
 		// ACF and Secure Custom Fields both expose the ACF class.
 		if ( ! class_exists( 'ACF' ) ) {
-			$this->notice( 'warning', __( 'Starter Theme blocks need Advanced Custom Fields or Secure Custom Fields to be active.', 'starter' ) );
+			$this->notice( 'warning', __( 'Starter Theme blocks need Advanced Custom Fields or Secure Custom Fields. Run <code>npm run plugins:install</code> and activate it.', 'starter' ) );
 		}
 
 		if ( ! Vite::is_ready() ) {

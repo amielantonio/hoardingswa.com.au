@@ -1,24 +1,27 @@
 <?php
-declare(strict_types=1);
-
 /**
  * Theme bootstrap. Keep this file tiny: everything lives in /inc.
+ *
+ * @package Starter
  */
+
+declare(strict_types=1);
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'STARTER_VERSION', wp_get_theme( get_template() )->get( 'Version' ) ?: '0.0.0' );
+$starter_version = (string) wp_get_theme( get_template() )->get( 'Version' );
+define( 'STARTER_VERSION', '' !== $starter_version ? $starter_version : '0.0.0' );
 
-// PSR-4 style autoloader: Starter\Core\Vite => inc/Core/Vite.php
+// PSR-4 style autoloader: Starter\Core\Vite => inc/Core/Vite.php.
 spl_autoload_register(
-	static function ( string $class ): void {
+	static function ( string $class_name ): void {
 		$prefix = 'Starter\\';
-		if ( strncmp( $class, $prefix, strlen( $prefix ) ) !== 0 ) {
+		if ( strncmp( $class_name, $prefix, strlen( $prefix ) ) !== 0 ) {
 			return;
 		}
-		$file = get_template_directory() . '/inc/' . str_replace( '\\', '/', substr( $class, strlen( $prefix ) ) ) . '.php';
+		$file = get_template_directory() . '/inc/' . str_replace( '\\', '/', substr( $class_name, strlen( $prefix ) ) ) . '.php';
 		if ( is_readable( $file ) ) {
 			require $file;
 		}

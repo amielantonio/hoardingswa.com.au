@@ -1,0 +1,51 @@
+{
+  "key": "group_starter_page_hero",
+  "title": "Page hero",
+  "fields": [
+    {
+      "key": "field_starter_page_hero_title",
+      "label": "Title",
+      "name": "page_hero_title",
+      "type": "text",
+      "instructions": "Leave empty to use the page title."
+    },
+    {
+      "key": "field_starter_page_hero_subtitle",
+      "label": "Subtitle",
+      "name": "page_hero_subtitle",
+      "type": "text"
+    },
+    {
+      "key": "field_starter_page_hero_content",
+      "label": "Hero content",
+      "name": "page_hero_content",
+      "type": "wysiwyg",
+      "tabs": "visual",
+      "toolbar": "basic",
+      "media_upload": 0,
+      "delay": 0
+    },
+    {
+      "key": "field_starter_page_hero_background_image",
+      "label": "Background image",
+      "name": "page_hero_background_image",
+      "type": "image",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all"
+    }
+  ],
+  "location": [
+    [
+      { "param": "post_type", "operator": "==", "value": "page" },
+      { "param": "page_type", "operator": "!=", "value": "front_page" }
+    ]
+  ],
+  "menu_order": 0,
+  "position": "acf_after_title",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "description": "Hero banner on every page except the homepage (templates/page.html).",
+  "modified": 1766102400
+}

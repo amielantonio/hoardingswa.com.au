@@ -12,7 +12,13 @@ type Loader = () => Promise<unknown>;
  */
 export function mountIslands(modules: Record<string, Loader>, root: ParentNode = document): void {
   const registry = new Map<string, Loader>(
-    Object.entries(modules).map(([path, loader]) => [path.split('/').pop()!.replace(/\.vue$/, ''), loader]),
+    Object.entries(modules).map(([path, loader]) => [
+      path
+        .split('/')
+        .pop()!
+        .replace(/\.vue$/, ''),
+      loader,
+    ]),
   );
 
   root.querySelectorAll<HTMLElement>('[data-vue]:not([data-vue-mounted])').forEach(async (el) => {

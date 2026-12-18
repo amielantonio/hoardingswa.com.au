@@ -54,7 +54,7 @@ wp-config.php
 # ------------------------------------------------------------
 node_modules/
 dist/
-hot
+hot 
 .vite/
 *.tsbuildinfo
 npm-debug.log*

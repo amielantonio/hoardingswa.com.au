@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<ruleset name="Site">
+	<description>Coding standards for custom code.</description>
+
+	<file>wp-content/themes/accio-wp/inc</file>
+	<file>wp-content/themes/accio-wp/blocks</file>
+	<file>wp-content/themes/accio-wp/patterns</file>
+	<file>wp-content/themes/accio-wp/views</file>
+	<file>wp-content/themes/accio-wp/functions.php</file>
+	<!-- Add wp-content/mu-plugins here once it exists. -->
+
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<exclude-pattern>*/dist/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="ps"/>
+	<arg name="parallel" value="8"/>
+
+	<!-- Matches composer.json (php >=8.1). -->
+	<config name="testVersion" value="8.1-"/>
+	<config name="minimum_wp_version" value="6.6"/>
+
+	<!-- WordPress-Extra = WordPress-Core + best practices, without the WordPress-Docs
+	     docblock rules (the code is typed PHP 8, so types are not repeated in docblocks). -->
+	<rule ref="WordPress-Extra">
+		<!-- The theme uses PSR-4 file names (Vite.php), not class-vite.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="starter"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="starter"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Block templates (blocks/*/render.php) and views are included inside a function
+	     (ACF / View::render), so their variables are not globals. They also follow the
+	     project's camelCase naming ($sectionTitle, $pageTitle, ...). -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+		<exclude-pattern>*/blocks/*/render.php</exclude-pattern>
+		<exclude-pattern>*/views/*</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.NamingConventions.ValidVariableName">
+		<exclude-pattern>*/blocks/*/render.php</exclude-pattern>
+	</rule>
+</ruleset>

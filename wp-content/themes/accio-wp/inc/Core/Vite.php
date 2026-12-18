@@ -24,7 +24,7 @@ final class Vite {
 		if ( ! is_readable( $file ) ) {
 			return null;
 		}
-		$url = trim( (string) file_get_contents( $file ) );
+		$url = trim( (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file, not a URL.
 		return '' !== $url ? rtrim( $url, '/' ) : null;
 	}
 
@@ -52,7 +52,7 @@ final class Vite {
 		}
 
 		foreach ( array_values( array_unique( self::css_for( $entry ) ) ) as $i => $css ) {
-			wp_enqueue_style( "{$handle}-{$i}", self::dist_url( $css ), array(), null );
+			wp_enqueue_style( "{$handle}-{$i}", self::dist_url( $css ), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Vite file names are content-hashed.
 		}
 
 		if ( $js && isset( $chunk['file'] ) ) {
@@ -82,7 +82,7 @@ final class Vite {
 	private static function manifest(): array {
 		if ( null === self::$manifest ) {
 			$path           = get_theme_file_path( 'dist/.vite/manifest.json' );
-			$data           = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null;
+			$data           = is_readable( $path ) ? json_decode( (string) file_get_contents( $path ), true ) : null; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Local theme file, not a URL.
 			self::$manifest = is_array( $data ) ? $data : array();
 		}
 		return self::$manifest;
@@ -93,7 +93,7 @@ final class Vite {
 	}
 
 	private static function script( string $handle, string $src ): void {
-		wp_enqueue_script( $handle, $src, array(), null, array( 'in_footer' => true ) );
+		wp_enqueue_script( $handle, $src, array(), null, array( 'in_footer' => true ) ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion -- Vite file names are content-hashed.
 
 		if ( array() === self::$modules ) {
 			add_filter( 'script_loader_tag', array( self::class, 'as_module' ), 10, 2 );
