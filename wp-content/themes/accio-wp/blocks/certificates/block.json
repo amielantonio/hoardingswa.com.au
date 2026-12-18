@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/certificates",
+  "title": "Certificates",
+  "description": "Row of certifications or features, each with an icon, title and description.",
+  "category": "design",
+  "icon": "awards",
+  "keywords": ["certificates", "certified", "features", "icons", "rated"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "html": false
+  }
+}

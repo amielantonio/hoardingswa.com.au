@@ -1,0 +1,149 @@
+// Certificates block: blocks/certificates/render.php + src/frontend/components/Certificates.vue
+// Light or dark section with a row of items. Each item:
+//
+//   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━  3px grey top border
+//                                       25px
+//   [ 56px yellow ]  18px  Title
+//   [  icon tile  ]        18px
+//                          Description, two or three lines
+//
+// Items sit 28px apart. The big section number reuses .fold-index (src/styles/blocks/_fold.scss).
+
+$cert-tablet: 1024px;
+$cert-mobile: 640px;
+
+.certificates {
+  --cert-bg: var(--white);
+  --cert-border: rgb(119 119 119 / 0.3);
+  --cert-title: var(--dark-gray);
+  --cert-text: var(--dark-gray);
+  --cert-index: rgb(28 28 28 / 0.08);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  margin-block: 0;
+  padding: 75px 5vw;
+  background-color: var(--cert-bg);
+
+  &--dark {
+    --cert-bg: var(--charcoal);
+    --cert-border: rgb(255 255 255 / 0.15);
+    --cert-title: var(--white);
+    --cert-text: rgb(255 255 255 / 0.6);
+    --cert-index: rgb(255 255 255 / 0.12);
+  }
+
+  // Room under the items for the section number.
+  &--has-index {
+    padding-bottom: 170px;
+  }
+
+  .fold-index {
+    color: var(--cert-index);
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 28px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    &--cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &--cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    &--cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @media (max-width: $cert-tablet) {
+      &--cols-3,
+      &--cols-4 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: $cert-mobile) {
+      &--cols-2,
+      &--cols-3,
+      &--cols-4 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  &__item {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    margin: 0;
+    padding-top: 25px;
+    border-top: 3px solid var(--cert-border);
+  }
+
+  // Yellow tile; the icon stays charcoal on both backgrounds.
+  &__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    background-color: var(--yellow);
+    color: var(--charcoal);
+
+    img,
+    svg {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+  }
+
+  &__icon-svg {
+    display: contents;
+  }
+
+  &__body {
+    min-width: 0;
+  }
+
+  &__title {
+    margin: 2px 0 0;
+    color: var(--cert-title);
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    margin: 18px 0 0;
+    color: var(--cert-text);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  @media (max-width: $cert-mobile) {
+    padding-block: 64px;
+
+    &--has-index {
+      padding-bottom: 140px;
+    }
+  }
+}
+
+.certificates-placeholder {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--dark-gray);
+  color: var(--dark-gray);
+  font-size: 14px;
+}

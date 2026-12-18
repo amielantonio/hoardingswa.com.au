@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/site-footer",
+  "title": "Site Footer",
+  "description": "Site footer with title, description, footer navigation, contact details and copyright bar. Content comes from Site Options.",
+  "category": "theme",
+  "icon": "editor-insertmore",
+  "keywords": ["footer", "contact", "copyright"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false
+  }
+}

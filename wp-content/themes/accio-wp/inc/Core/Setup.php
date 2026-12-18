@@ -24,8 +24,14 @@ final class Setup implements Module {
 			)
 		);
 
-		// Used by the site header (blocks/site-header). Edit under Appearance > Menus.
-		register_nav_menus( array( 'primary' => __( 'Primary navigation', 'starter' ) ) );
+		// Used by the site header and footer (blocks/site-header, blocks/site-footer).
+		// Edit under Appearance > Menus. An empty footer menu falls back to the main navigation.
+		register_nav_menus(
+			array(
+				'primary' => __( 'Primary navigation', 'starter' ),
+				'footer'  => __( 'Footer navigation', 'starter' ),
+			)
+		);
 
 		add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	}

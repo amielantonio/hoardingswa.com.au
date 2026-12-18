@@ -13,6 +13,7 @@ final class Theme {
 			Core\Setup::class,
 			Core\Blocks::class,
 			Core\Acf::class,
+			Core\Products::class,
 		);
 
 		$modules = array_merge(

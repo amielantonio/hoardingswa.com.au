@@ -3,12 +3,51 @@
     "title": "Site Options",
     "fields": [
         {
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_tab_contact",
+            "label": "Contact",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_6a6a3e813a3c7",
+            "label": "Phone number",
+            "name": "office_contact",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Shown in the footer and linked for calling, e.g. 1300 55 30 90.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
             "key": "field_6a625cc60341f",
             "label": "Site Email",
             "name": "site_email",
             "aria-label": "",
             "type": "email",
-            "instructions": "",
+            "instructions": "Shown in the footer as an email link.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -28,7 +67,7 @@
             "name": "office_address",
             "aria-label": "",
             "type": "text",
-            "instructions": "",
+            "instructions": "Shown in the footer, e.g. Queens Park, Perth WA.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -44,11 +83,25 @@
             "append": ""
         },
         {
-            "key": "field_6a6a3e813a3c7",
-            "label": "Office Contact",
-            "name": "office_contact",
             "aria-label": "",
-            "type": "text",
+            "instructions": "Optional. Google Maps link for the address. Leave empty to show the address as plain text.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_office_map_url",
+            "label": "Office map link",
+            "name": "office_map_url",
+            "type": "url",
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "placeholder": "https://maps.google.com/..."
+        },
+        {
+            "aria-label": "",
             "instructions": "",
             "required": 0,
             "conditional_logic": 0,
@@ -57,12 +110,138 @@
                 "class": "",
                 "id": ""
             },
+            "key": "field_starter_site_tab_footer",
+            "label": "Footer",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "aria-label": "",
+            "instructions": "Large heading at the top of the footer, e.g. Perth’s Top Hoarding Provider.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_footer_title",
+            "label": "Footer title",
+            "name": "footer_title",
+            "type": "text",
             "default_value": "",
             "maxlength": "",
             "allow_in_bindings": 0,
             "placeholder": "",
             "prepend": "",
             "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Short text under the title. Line breaks are kept.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_footer_description",
+            "label": "Footer description",
+            "name": "footer_description",
+            "type": "textarea",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Large faint text above the copyright bar. Leave empty to use the site title.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_footer_wordmark",
+            "label": "Background wordmark",
+            "name": "footer_wordmark",
+            "type": "text",
+            "default_value": "",
+            "maxlength": 40,
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Leave empty for “© {year} Site title.”. {year} is replaced with the current year.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_footer_copyright",
+            "label": "Copyright text",
+            "name": "footer_copyright",
+            "type": "text",
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "© {year} Hoardings WA.",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Links on the right of the copyright bar, e.g. Terms and Conditions.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_footer_links",
+            "label": "Bottom links",
+            "name": "footer_links",
+            "type": "repeater",
+            "layout": "table",
+            "min": 0,
+            "max": 0,
+            "collapsed": "",
+            "button_label": "Add link",
+            "rows_per_page": 20,
+            "sub_fields": [
+                {
+                    "aria-label": "",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "key": "field_starter_site_footer_links_link",
+                    "label": "Link",
+                    "name": "link",
+                    "type": "link",
+                    "return_format": "array",
+                    "allow_in_bindings": 0,
+                    "parent_repeater": "field_starter_site_footer_links"
+                }
+            ]
         }
     ],
     "location": [
@@ -86,5 +265,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797580707
+    "modified": 1797638400
 }
