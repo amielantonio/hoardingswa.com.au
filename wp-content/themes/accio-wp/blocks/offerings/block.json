@@ -1,0 +1,59 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/offerings",
+  "title": "Offerings",
+  "description": "A large title with a grid of offerings. Add as many offerings as you need.",
+  "category": "design",
+  "icon": "grid-view",
+  "keywords": [
+    "offerings",
+    "services",
+    "grid",
+    "features"
+  ],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": [
+      "wide",
+      "full"
+    ],
+    "anchor": true,
+    "html": false
+  },
+  "example": {
+    "attributes": {
+      "mode": "preview",
+      "data": {
+        "title": "What we offer",
+        "items": 3,
+        "items_0_title": "Construction hoardings",
+        "items_0_text": "Impact and wind-rated hoarding systems.",
+        "items_1_title": "Temporary fencing",
+        "items_1_text": "Secure, compliant perimeters.",
+        "items_2_title": "Display walls",
+        "items_2_text": "Walls that market your project.",
+        "index": "02",
+        "_title": "field_starter_offerings_title",
+        "_items": "field_starter_offerings_items",
+        "_items_0_title": "field_starter_offerings_item_title",
+        "_items_0_text": "field_starter_offerings_item_text",
+        "_items_1_title": "field_starter_offerings_item_title",
+        "_items_1_text": "field_starter_offerings_item_text",
+        "_items_2_title": "field_starter_offerings_item_title",
+        "_items_2_text": "field_starter_offerings_item_text",
+        "_index": "field_starter_offerings_index"
+      }
+    }
+  }
+}

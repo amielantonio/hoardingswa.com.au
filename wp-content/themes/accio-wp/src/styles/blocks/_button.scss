@@ -1,0 +1,210 @@
+// Buttons: inc/Core/Button.php + src/frontend/components/CtaButton.vue
+//   .btn                Regular button
+//   .btn-link           Link with arrow
+//   .btn.btn--arrow     Button with arrow
+// The arrow (.btn-arrow) is a line plus a chevron, pointing right.
+
+@use 'sass:map';
+
+$btn-speed: 0.22s;
+$btn-arrow-speed: 0.32s;
+$btn-accent: var(--yellow);
+
+// Shared font sizes for both the boxed buttons and the link.
+$btn-font-sizes: (
+  sm: 12px,
+  md: 14px,
+  lg: 16px,
+);
+
+// Arrow ---------------------------------------------------------------------
+
+.btn-arrow {
+  position: relative;
+  flex: none;
+  width: 35px;
+  height: 12px;
+  overflow: visible;
+  color: var(--btn-arrow-color, currentColor);
+  transform: translate(0);
+  transition: transform $btn-arrow-speed;
+
+  // Shaft, centred on the chevron's tip.
+  > span {
+    position: absolute;
+    top: 5px;
+    left: 0;
+    right: 1px;
+    height: 2px;
+    background: currentColor;
+  }
+
+  // Chevron head.
+  &::after {
+    content: '';
+    position: absolute;
+    top: 1px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
+  }
+}
+
+// Regular button / Button with arrow ----------------------------------------
+
+.btn {
+  --btn-bg: transparent;
+  --btn-border: currentColor;
+  --btn-text: inherit;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  min-height: 48px;
+  padding: 0 26px;
+  border: 1px solid var(--btn-border);
+  background-color: var(--btn-bg);
+  color: var(--btn-text);
+  font-size: map.get($btn-font-sizes, md);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color $btn-speed,
+    border-color $btn-speed,
+    color $btn-speed;
+
+  &:focus-visible {
+    outline: 2px solid $btn-accent;
+    outline-offset: 3px;
+  }
+
+  // Yellow bg and border, black text; bg darkens on hover.
+  &--primary {
+    --btn-bg: var(--yellow);
+    --btn-border: var(--yellow);
+    --btn-text: var(--black);
+
+    &:hover,
+    &:focus-visible {
+      --btn-bg: color-mix(in srgb, var(--yellow) 85%, #000);
+      --btn-border: color-mix(in srgb, var(--yellow) 85%, #000);
+    }
+  }
+
+  // Transparent with white border and text; white bg and black text on hover.
+  &--outline-light {
+    --btn-bg: transparent;
+    --btn-border: var(--white);
+    --btn-text: var(--white);
+
+    &:hover,
+    &:focus-visible {
+      --btn-bg: var(--white);
+      --btn-text: var(--black);
+    }
+  }
+
+  // Dark bg and border, white text; bg lightens on hover.
+  &--dark {
+    --btn-bg: var(--black);
+    --btn-border: var(--black);
+    --btn-text: var(--white);
+
+    &:hover,
+    &:focus-visible {
+      --btn-bg: color-mix(in srgb, var(--black) 82%, #fff);
+      --btn-border: color-mix(in srgb, var(--black) 82%, #fff);
+    }
+  }
+
+  @each $size, $font-size in $btn-font-sizes {
+    &--#{$size} {
+      font-size: $font-size;
+    }
+  }
+
+  &--full {
+    display: flex;
+    width: 100%;
+  }
+
+  // Button with arrow: the arrow follows the text colour and nudges right on hover.
+  &--arrow:hover .btn-arrow,
+  &--arrow:focus-visible .btn-arrow {
+    transform: translateX(8px);
+  }
+}
+
+// Link with arrow -----------------------------------------------------------
+
+.btn-link {
+  --btn-arrow-color: #{$btn-accent};
+
+  box-sizing: border-box;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 0 12px;
+  color: inherit;
+  font-size: map.get($btn-font-sizes, md);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color $btn-speed;
+
+  // Yellow bottom border that grows on hover, like the header nav links.
+  // Spans the full link, past the arrow's travel.
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 2px;
+    background-color: $btn-accent;
+    transition: width $btn-speed;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: $btn-accent;
+    outline: none;
+
+    &::after {
+      width: calc(100% + 14px);
+    }
+
+    .btn-arrow {
+      transform: translateX(14px);
+    }
+  }
+
+  &--dark {
+    color: var(--black);
+  }
+
+  &--light {
+    color: var(--white);
+  }
+
+  &--muted {
+    color: var(--dark-gray);
+  }
+
+  @each $size, $font-size in $btn-font-sizes {
+    &--#{$size} {
+      font-size: $font-size;
+    }
+  }
+}

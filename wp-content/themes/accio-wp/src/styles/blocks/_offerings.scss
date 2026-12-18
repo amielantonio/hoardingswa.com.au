@@ -1,0 +1,133 @@
+// Offerings block: blocks/offerings/render.php + src/frontend/components/Offerings.vue
+// --v2-yellow / --v2-dark are not defined yet; they fall back to the brand tokens.
+
+$offerings-speed: 0.22s;
+
+.offerings {
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  margin-block: 0;
+  padding: 96px 5vw 112px;
+  background: var(--white);
+  color: var(--dark-gray);
+
+  // Same section number as the hero, tinted dark so it shows on white.
+  .fold-index {
+    color: rgb(28 28 28 / 0.08);
+  }
+}
+
+.offerings-title {
+  margin: 0;
+  color: var(--v2-yellow, var(--yellow));
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+.offerings-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin: 88px 0 0 12vw;
+  padding: 0;
+  list-style: none;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-left: 0;
+  }
+
+  @media (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.offerings-item {
+  box-sizing: border-box;
+  min-height: 190px;
+  padding: 12px 0 0;
+  border-top: 1px solid rgb(119 119 119 / 0.3);
+  color: var(--dark-gray);
+  transition:
+    border-color $offerings-speed,
+    color $offerings-speed;
+
+  &:hover,
+  &:focus-within {
+    border-top-color: var(--v2-dark, var(--black));
+    color: var(--v2-dark, var(--black));
+  }
+
+  &__title {
+    margin: 0;
+    color: inherit;
+    font-size: var(--font-size-h5);
+  }
+
+  &__text {
+    margin: 0.75rem 0 0;
+    font-size: var(--font-size-sm);
+    line-height: 1.6;
+  }
+}
+
+// "Learn more" link under each offering, with a drawn arrow (line + chevron).
+.offerings-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 15px;
+  padding-bottom: 4px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-color: var(--v2-yellow, var(--yellow));
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+
+  &:hover .offerings-link-arrow,
+  &:focus-visible .offerings-link-arrow {
+    transform: translateX(8px);
+  }
+}
+
+.offerings-link-arrow {
+  position: relative;
+  width: 35px;
+  height: 12px;
+  overflow: visible;
+  transform: translate(0);
+  transition: transform 0.32s;
+
+  // Shaft, centred on the chevron's tip.
+  > span {
+    position: absolute;
+    top: 1px;
+    left: 0;
+    right: 1px;
+    height: 2px;
+    background: var(--v2-yellow, var(--yellow));
+  }
+
+  // Chevron head.
+  &::after {
+    content: '';
+    position: absolute;
+    top: -3px;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--v2-yellow, var(--yellow));
+    border-right: 2px solid var(--v2-yellow, var(--yellow));
+    transform: rotate(45deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .offerings-title {
+    font-size: 3rem;
+  }
+}

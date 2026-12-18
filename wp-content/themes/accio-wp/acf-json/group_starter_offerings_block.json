@@ -1,0 +1,68 @@
+{
+  "key": "group_starter_offerings_block",
+  "title": "Block: Offerings",
+  "fields": [
+    {
+      "key": "field_starter_offerings_title",
+      "label": "Title",
+      "name": "title",
+      "type": "text",
+      "required": 1
+    },
+    {
+      "key": "field_starter_offerings_items",
+      "label": "Offerings",
+      "name": "items",
+      "type": "repeater",
+      "required": 1,
+      "min": 1,
+      "max": 0,
+      "layout": "block",
+      "button_label": "Add offering",
+      "collapsed": "field_starter_offerings_item_title",
+      "sub_fields": [
+        {
+          "key": "field_starter_offerings_item_title",
+          "label": "Title",
+          "name": "title",
+          "type": "text",
+          "required": 1,
+          "parent_repeater": "field_starter_offerings_items"
+        },
+        {
+          "key": "field_starter_offerings_item_text",
+          "label": "Description",
+          "name": "text",
+          "type": "textarea",
+          "rows": 3,
+          "new_lines": "",
+          "parent_repeater": "field_starter_offerings_items"
+        },
+        {
+          "key": "field_starter_offerings_item_link",
+          "label": "Link",
+          "name": "link",
+          "type": "link",
+          "return_format": "array",
+          "instructions": "Optional. Adds a link under the offering. Link text defaults to \"Learn more\".",
+          "parent_repeater": "field_starter_offerings_items"
+        }
+      ]
+    },
+    {
+      "key": "field_starter_offerings_index",
+      "label": "Section number",
+      "name": "index",
+      "type": "text",
+      "maxlength": 4,
+      "instructions": "The large faint number at the bottom left, e.g. 02. Leave empty to hide it."
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/offerings" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1766102400
+}

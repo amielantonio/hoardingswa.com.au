@@ -93,20 +93,6 @@
           "type": "link",
           "return_format": "array",
           "parent_repeater": "field_starter_home_hero_buttons"
-        },
-        {
-          "key": "field_starter_home_hero_button_style",
-          "label": "Style",
-          "name": "style",
-          "type": "select",
-          "choices": {
-            "primary": "Primary",
-            "secondary": "Secondary",
-            "outline": "Outline"
-          },
-          "default_value": "primary",
-          "return_format": "value",
-          "parent_repeater": "field_starter_home_hero_buttons"
         }
       ]
     }
@@ -125,6 +111,6 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1766102400,
+  "modified": 1797552000,
   "description": "Shown on whichever page is set as the homepage (Settings > Reading)."
 }

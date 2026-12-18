@@ -21,7 +21,14 @@ withDefaults(
     <p v-if="sectionSubtitle" class="home-hero__subtitle">{{ sectionSubtitle }}</p>
 
     <div v-if="buttons.length" class="home-hero__actions">
-      <CtaButton v-for="(button, i) in buttons" :key="i" v-bind="button" size="lg" />
+      <CtaButton
+        v-for="(button, i) in buttons"
+        :key="i"
+        v-bind="button"
+        kind="link-arrow"
+        color="light"
+        size="lg"
+      />
     </div>
   </div>
 </template>

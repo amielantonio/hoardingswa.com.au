@@ -44,7 +44,7 @@ $buttons = array();
 foreach ( (array) $heroField( 'home_hero_buttons' ) as $row ) {
 	$buttonLink = Button::link( $row['link'] ?? null );
 	if ( null !== $buttonLink ) {
-		$buttons[] = $buttonLink + array( 'variant' => Button::variant( $row['style'] ?? '' ) );
+		$buttons[] = $buttonLink;
 	}
 }
 
@@ -90,6 +90,9 @@ $islandProps = array(
 	<?php // Decorative labels, outside the Vue island so they render without JS. ?>
 	<div class="fold-topline" aria-hidden="true"><span>PERTH</span><span>WA / 2026</span></div>
 	<div class="fold-index" aria-hidden="true">01</div>
+	<a class="fold-explore" href="#content" aria-label="<?php esc_attr_e( 'Scroll to content', 'starter' ); ?>">
+		<svg viewBox="0 0 24 34" aria-hidden="true"><path d="M12 1v30M4 23l8 8 8-8"></path></svg>
+	</a>
 
 	<div class="home-hero__inner" data-vue="Hero" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">
 		<div class="home-hero__content">
@@ -102,13 +105,16 @@ $islandProps = array(
 			<?php if ( $buttons ) : ?>
 				<div class="home-hero__actions">
 					<?php foreach ( $buttons as $button ) : ?>
-						<a
-							class="<?php echo esc_attr( Button::classes( $button['variant'], 'lg' ) ); ?>"
-							href="<?php echo esc_url( $button['url'] ); ?>"
-							<?php if ( $button['target'] ) : ?>
-								target="_blank" rel="noopener noreferrer"
-							<?php endif; ?>
-						><?php echo esc_html( $button['title'] ); ?></a>
+						<?php
+						Button::render(
+							$button,
+							array(
+								'kind'  => 'link-arrow',
+								'color' => 'light',
+								'size'  => 'lg',
+							)
+						);
+						?>
 					<?php endforeach; ?>
 				</div>
 			<?php endif; ?>

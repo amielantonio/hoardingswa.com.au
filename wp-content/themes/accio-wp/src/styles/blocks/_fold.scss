@@ -1,0 +1,55 @@
+// Decorative section labels (aria-hidden): .fold-topline (homepage hero) and the
+// big section number .fold-index (homepage hero "01", offerings "02").
+// The parent section must be position: relative.
+
+.fold-topline {
+  display: flex;
+  position: absolute;
+  top: 122px;
+  left: 5vw;
+  right: 5vw;
+  justify-content: space-between;
+  align-items: center;
+  color: #ffffffb3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.fold-index {
+  position: absolute;
+  bottom: 36px;
+  left: 5vw;
+  color: #ffffff38;
+  font-size: 76px;
+  font-weight: 700;
+  line-height: 0.8;
+  letter-spacing: -0.08em;
+  pointer-events: none;
+}
+
+// Scroll cue at the bottom of the homepage hero; links to #content (templates/front-page.html).
+.fold-explore {
+  display: flex;
+  position: absolute;
+  bottom: 36px;
+  right: 5vw;
+  z-index: 1;
+  padding: 4px;
+  color: inherit;
+
+  svg {
+    fill: none;
+    width: 24px;
+    height: 34px;
+    stroke: var(--v2-yellow, var(--yellow));
+    stroke-linecap: square;
+    stroke-width: 1.5px;
+    transition: transform 0.22s;
+  }
+
+  &:hover svg,
+  &:focus-visible svg {
+    transform: translateY(6px);
+  }
+}

@@ -1,6 +1,6 @@
 {
   "key": "group_starter_button_block",
-  "title": "Block: CTA Button",
+  "title": "Block: Button",
   "fields": [
     {
       "key": "field_starter_button_link",
@@ -12,20 +12,59 @@
       "return_format": "array"
     },
     {
+      "key": "field_starter_button_kind",
+      "label": "Type",
+      "name": "kind",
+      "type": "button_group",
+      "choices": {
+        "button": "Regular button",
+        "link-arrow": "Link with arrow",
+        "button-arrow": "Button with arrow"
+      },
+      "default_value": "button",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
       "key": "field_starter_button_style",
       "label": "Style",
       "name": "style",
       "type": "select",
-      "choices": { "primary": "Primary", "secondary": "Secondary", "outline": "Outline" },
+      "choices": {
+        "primary": "Primary (yellow)",
+        "outline-light": "Outline light (white, for dark backgrounds)",
+        "dark": "Dark"
+      },
       "default_value": "primary",
       "return_format": "value",
       "allow_null": 0,
       "multiple": 0,
-      "ui": 0
+      "ui": 0,
+      "conditional_logic": [[{ "field": "field_starter_button_kind", "operator": "!=", "value": "link-arrow" }]]
+    },
+    {
+      "key": "field_starter_button_color",
+      "label": "Text colour",
+      "name": "color",
+      "type": "select",
+      "instructions": "Turns yellow on hover.",
+      "choices": {
+        "inherit": "Same as surrounding text",
+        "dark": "Dark",
+        "light": "White",
+        "muted": "Gray"
+      },
+      "default_value": "inherit",
+      "return_format": "value",
+      "allow_null": 0,
+      "multiple": 0,
+      "ui": 0,
+      "conditional_logic": [[{ "field": "field_starter_button_kind", "operator": "==", "value": "link-arrow" }]]
     },
     {
       "key": "field_starter_button_size",
-      "label": "Size",
+      "label": "Font size",
       "name": "size",
       "type": "select",
       "choices": { "sm": "Small", "md": "Medium", "lg": "Large" },
@@ -42,7 +81,8 @@
       "type": "true_false",
       "message": "Stretch the button to fill its container",
       "default_value": 0,
-      "ui": 1
+      "ui": 1,
+      "conditional_logic": [[{ "field": "field_starter_button_kind", "operator": "!=", "value": "link-arrow" }]]
     }
   ],
   "location": [[{ "param": "block", "operator": "==", "value": "acf/button" }]],
@@ -51,5 +91,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1766016000
+  "modified": 1797465600
 }

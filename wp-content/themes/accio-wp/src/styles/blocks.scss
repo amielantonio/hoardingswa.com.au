@@ -1,6 +1,9 @@
 // Block styles. Add one partial per block in ./blocks and list it here.
 // Imported by the front end (src/frontend/main.ts) and the editor (src/editor/editor.ts).
 @use 'base';
+@use 'blocks/button';
+@use 'blocks/fold';
 @use 'blocks/home-hero';
+@use 'blocks/offerings';
 @use 'blocks/page-hero';
 @use 'blocks/site-header';

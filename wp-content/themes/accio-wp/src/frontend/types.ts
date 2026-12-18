@@ -1,5 +1,8 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'outline';
+/** Button types. Keep in step with inc/Core/Button.php. */
+export type ButtonKind = 'button' | 'link-arrow' | 'button-arrow';
+export type ButtonVariant = 'primary' | 'outline-light' | 'dark';
 export type ButtonSize = 'sm' | 'md' | 'lg';
+export type ButtonLinkColor = 'inherit' | 'dark' | 'light' | 'muted';
 
 /** Matches Starter\Core\Button::link() in PHP, plus the chosen style. */
 export interface ButtonLink {

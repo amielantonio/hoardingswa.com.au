@@ -1,37 +1,88 @@
 <script setup lang="ts">
 import { computed } from 'vue';
-import type { ButtonLink, ButtonSize, ButtonVariant } from '@/frontend/types';
+import type {
+  ButtonKind,
+  ButtonLink,
+  ButtonLinkColor,
+  ButtonSize,
+  ButtonVariant,
+} from '@/frontend/types';
 
-// Keep these class lists in step with inc/Core/Button.php (used by the PHP fallbacks).
-const base =
-  'inline-flex items-center justify-center gap-2 rounded-md font-medium no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary';
+// Same markup and class lookups as Starter\Core\Button::render() (inc/Core/Button.php).
+// Styles: src/styles/blocks/_button.scss
+//   kind="button"       Regular button
+//   kind="link-arrow"   Link with arrow
+//   kind="button-arrow" Button with arrow
+
+const kinds: Record<ButtonKind, string> = {
+  button: 'btn',
+  'link-arrow': 'btn-link',
+  'button-arrow': 'btn btn--arrow',
+};
 
 const variants: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-surface hover:bg-ink',
-  secondary: 'bg-ink text-surface hover:bg-primary',
-  outline:
-    'border-2 border-current text-inherit hover:border-primary hover:bg-primary hover:text-surface',
+  primary: 'btn--primary',
+  'outline-light': 'btn--outline-light',
+  dark: 'btn--dark',
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: 'px-4 py-2 text-sm',
-  md: 'px-6 py-3 text-base',
-  lg: 'px-8 py-4 text-lg',
+  sm: 'btn--sm',
+  md: 'btn--md',
+  lg: 'btn--lg',
 };
 
-const props = withDefaults(defineProps<ButtonLink & { size?: ButtonSize; fullWidth?: boolean }>(), {
-  target: '',
-  variant: 'primary',
-  size: 'md',
-  fullWidth: false,
-});
+const linkSizes: Record<ButtonSize, string> = {
+  sm: 'btn-link--sm',
+  md: 'btn-link--md',
+  lg: 'btn-link--lg',
+};
 
-const classes = computed(() => [
-  base,
-  variants[props.variant] ?? variants.primary,
-  sizes[props.size] ?? sizes.md,
-  { 'w-full': props.fullWidth },
-]);
+const linkColors: Record<ButtonLinkColor, string> = {
+  inherit: '',
+  dark: 'btn-link--dark',
+  light: 'btn-link--light',
+  muted: 'btn-link--muted',
+};
+
+// Values saved by the old styles.
+const legacyVariants: Record<string, ButtonVariant> = {
+  secondary: 'dark',
+  outline: 'outline-light',
+};
+
+const props = withDefaults(
+  defineProps<
+    ButtonLink & {
+      kind?: ButtonKind;
+      size?: ButtonSize;
+      color?: ButtonLinkColor;
+      fullWidth?: boolean;
+    }
+  >(),
+  {
+    target: '',
+    variant: 'primary',
+    kind: 'button',
+    size: 'md',
+    color: 'inherit',
+    fullWidth: false,
+  },
+);
+
+const kind = computed<ButtonKind>(() => (props.kind in kinds ? props.kind : 'button'));
+
+const classes = computed(() => {
+  const size = props.size in sizes ? props.size : 'md';
+
+  if (kind.value === 'link-arrow') {
+    return [kinds['link-arrow'], linkSizes[size], linkColors[props.color] ?? ''];
+  }
+
+  const variant =
+    legacyVariants[props.variant] ?? (props.variant in variants ? props.variant : 'primary');
+  return [kinds[kind.value], variants[variant], sizes[size], { 'btn--full': props.fullWidth }];
+});
 </script>
 
 <template>
@@ -40,6 +91,8 @@ const classes = computed(() => [
     :href="url"
     :target="target === '_blank' ? '_blank' : undefined"
     :rel="target === '_blank' ? 'noopener noreferrer' : undefined"
-    >{{ title }}</a
   >
+    <span class="btn__label">{{ title }}</span>
+    <span v-if="kind !== 'button'" class="btn-arrow" aria-hidden="true"><span></span></span>
+  </a>
 </template>
