@@ -18,6 +18,7 @@
  */
 
 use Starter\Core\Icons;
+use Starter\Core\Section;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -80,7 +81,7 @@ $islandProps = array(
 	'columns'      => (int) $listColumns,
 );
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => implode( ' ', $wrapperClasses ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => Section::classes( $wrapperClasses ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div data-vue="Certificates" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">
 		<ul class="certificates__list <?php echo esc_attr( $columnClasses[ $listColumns ] ); ?>">
 			<?php foreach ( $certificates as $certificate ) : ?>

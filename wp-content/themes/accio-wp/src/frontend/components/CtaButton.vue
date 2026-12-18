@@ -22,7 +22,9 @@ const kinds: Record<ButtonKind, string> = {
 
 const variants: Record<ButtonVariant, string> = {
   primary: 'btn--primary',
+  'outline-primary': 'btn--outline-primary',
   'outline-light': 'btn--outline-light',
+  'outline-dark': 'btn--outline-dark',
   dark: 'btn--dark',
 };
 

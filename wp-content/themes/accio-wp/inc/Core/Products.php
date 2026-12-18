@@ -6,6 +6,7 @@ namespace Starter\Core;
 /**
  * Products: the `product` post type and its taxonomies.
  *
+ *  - product_brand         Hierarchical. Brands, with their ranges as children (e.g. Titan Hoarding Systems).
  *  - product_category      Hierarchical. Top-level terms become the mega menu columns.
  *  - product_industry      Hierarchical. Top-level terms are industry groups, children are industries.
  *  - product_availability  Fixed set: For Hire, For Sale, Supply & Install (seeded, admins only).
@@ -16,17 +17,23 @@ namespace Starter\Core;
 final class Products implements Module {
 
 	public const POST_TYPE    = 'product';
+	public const BRAND        = 'product_brand';
 	public const CATEGORY     = 'product_category';
 	public const INDUSTRY     = 'product_industry';
 	public const AVAILABILITY = 'product_availability';
 
+	/** Availability term slugs. */
+	public const FOR_HIRE       = 'for-hire';
+	public const FOR_SALE       = 'for-sale';
+	public const SUPPLY_INSTALL = 'supply-install';
+
 	/** Bump to re-run term seeding and flush rewrite rules once. */
-	private const SCHEMA_VERSION = '1';
+	private const SCHEMA_VERSION = '2';
 
 	private const AVAILABILITY_TERMS = array(
-		'for-hire'       => 'For Hire',
-		'for-sale'       => 'For Sale',
-		'supply-install' => 'Supply & Install',
+		self::FOR_HIRE       => 'For Hire',
+		self::FOR_SALE       => 'For Sale',
+		self::SUPPLY_INSTALL => 'Supply & Install',
 	);
 
 	public function register(): void {
@@ -72,6 +79,24 @@ final class Products implements Module {
 	}
 
 	public function register_taxonomies(): void {
+		register_taxonomy(
+			self::BRAND,
+			self::POST_TYPE,
+			array(
+				'labels'            => self::taxonomy_labels( __( 'Brands & Ranges', 'starter' ), __( 'Brand / Range', 'starter' ) ),
+				'description'       => __( 'Top-level terms are brands; add a brand\'s ranges as its children.', 'starter' ),
+				'hierarchical'      => true,
+				'public'            => true,
+				'show_in_rest'      => true,
+				'show_admin_column' => true,
+				'rewrite'           => array(
+					'slug'         => 'brand',
+					'with_front'   => false,
+					'hierarchical' => true,
+				),
+			)
+		);
+
 		register_taxonomy(
 			self::CATEGORY,
 			self::POST_TYPE,
@@ -122,6 +147,12 @@ final class Products implements Module {
 					'slug'       => 'availability',
 					'with_front' => false,
 				),
+				// Every product is Supply & Install unless stated otherwise: new products start
+				// with it ticked, and a product saved with nothing ticked gets it back.
+				'default_term'      => array(
+					'name' => self::AVAILABILITY_TERMS[ self::SUPPLY_INSTALL ],
+					'slug' => self::SUPPLY_INSTALL,
+				),
 				'capabilities'      => array(
 					'manage_terms' => 'manage_options',
 					'edit_terms'   => 'manage_options',
@@ -171,6 +202,48 @@ final class Products implements Module {
 		} else {
 			delete_post_thumbnail( (int) $post_id );
 		}
+	}
+
+	/**
+	 * Availability slugs of a product. A product with none is Supply & Install.
+	 *
+	 * @return string[] Subset of FOR_HIRE, FOR_SALE, SUPPLY_INSTALL.
+	 */
+	public static function availability( int $post_id ): array {
+		$slugs = wp_get_post_terms( $post_id, self::AVAILABILITY, array( 'fields' => 'slugs' ) );
+		$slugs = is_array( $slugs ) ? array_values( array_intersect( array_keys( self::AVAILABILITY_TERMS ), $slugs ) ) : array();
+		return $slugs ? $slugs : array( self::SUPPLY_INSTALL );
+	}
+
+	/**
+	 * The one term shown between "Products" and the product name in breadcrumbs
+	 * (and as the hero eyebrow when the Eyebrow field is empty).
+	 * Order: brand / range, then category, then industry.
+	 */
+	public static function breadcrumb_term( int $post_id ): ?\WP_Term {
+		foreach ( array( self::BRAND, self::CATEGORY, self::INDUSTRY ) as $taxonomy ) {
+			$term = self::primary_term( $post_id, $taxonomy );
+			if ( $term ) {
+				return $term;
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * A product's main term in a taxonomy: the one marked "primary" in Yoast, else the first.
+	 */
+	public static function primary_term( int $post_id, string $taxonomy ): ?\WP_Term {
+		$primary = (int) get_post_meta( $post_id, '_yoast_wpseo_primary_' . $taxonomy, true );
+		if ( $primary && has_term( $primary, $taxonomy, $post_id ) ) {
+			$term = get_term( $primary, $taxonomy );
+			if ( $term instanceof \WP_Term ) {
+				return $term;
+			}
+		}
+
+		$terms = get_the_terms( $post_id, $taxonomy );
+		return is_array( $terms ) && $terms ? $terms[0] : null;
 	}
 
 	/**

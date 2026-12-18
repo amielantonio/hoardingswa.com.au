@@ -1,0 +1,58 @@
+{
+  "key": "group_starter_section_borders",
+  "title": "Section: Borders",
+  "fields": [
+    {
+      "key": "field_starter_section_border_top",
+      "label": "Border top",
+      "name": "border_top",
+      "type": "true_false",
+      "default_value": 0,
+      "ui": 1,
+      "wrapper": { "width": "50", "class": "", "id": "" }
+    },
+    {
+      "key": "field_starter_section_border_bottom",
+      "label": "Border bottom",
+      "name": "border_bottom",
+      "type": "true_false",
+      "default_value": 0,
+      "ui": 1,
+      "wrapper": { "width": "50", "class": "", "id": "" }
+    },
+    {
+      "key": "field_starter_section_border_color",
+      "label": "Border colour",
+      "name": "border_color",
+      "type": "button_group",
+      "instructions": "Dark suits light backgrounds; light suits dark ones.",
+      "choices": {
+        "dark": "Dark",
+        "light": "Light"
+      },
+      "default_value": "dark",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal",
+      "conditional_logic": [
+        [{ "field": "field_starter_section_border_top", "operator": "==", "value": "1" }],
+        [{ "field": "field_starter_section_border_bottom", "operator": "==", "value": "1" }]
+      ]
+    }
+  ],
+  "location": [
+    [{ "param": "block", "operator": "==", "value": "acf/call-to-action" }],
+    [{ "param": "block", "operator": "==", "value": "acf/certificates" }],
+    [{ "param": "block", "operator": "==", "value": "acf/editorial-split" }],
+    [{ "param": "block", "operator": "==", "value": "acf/faq" }],
+    [{ "param": "block", "operator": "==", "value": "acf/offerings" }],
+    [{ "param": "block", "operator": "==", "value": "acf/page-hero" }],
+    [{ "param": "block", "operator": "==", "value": "acf/youtube" }]
+  ],
+  "menu_order": 100,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1797724800
+}

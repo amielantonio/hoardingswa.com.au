@@ -26,9 +26,11 @@ final class Button {
 
 	/** Colour of the boxed kinds (button, button-arrow). */
 	public const VARIANTS = array(
-		'primary'       => 'btn--primary',
-		'outline-light' => 'btn--outline-light',
-		'dark'          => 'btn--dark',
+		'primary'         => 'btn--primary',
+		'outline-primary' => 'btn--outline-primary',
+		'outline-light'   => 'btn--outline-light',
+		'outline-dark'    => 'btn--outline-dark',
+		'dark'            => 'btn--dark',
 	);
 
 	/** Font size of the boxed kinds. */

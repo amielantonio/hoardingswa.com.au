@@ -17,6 +17,7 @@
  */
 
 use Starter\Core\Button;
+use Starter\Core\Section;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -73,7 +74,7 @@ $islandProps = array(
 	'supportingColumns'  => (int) $supportingColumns,
 );
 
-$wrapper = array( 'class' => 'editorial-split ' . $variantClasses[ $styleVariant ] );
+$wrapper = array( 'class' => Section::classes( array( 'editorial-split', $variantClasses[ $styleVariant ] ) ) );
 ?>
 <section <?php echo get_block_wrapper_attributes( $wrapper ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="editorial-split__container">

@@ -33,7 +33,9 @@
       "type": "select",
       "choices": {
         "primary": "Primary (yellow)",
+        "outline-primary": "Outline primary (yellow border)",
         "outline-light": "Outline light (white, for dark backgrounds)",
+        "outline-dark": "Outline dark (for light backgrounds)",
         "dark": "Dark"
       },
       "default_value": "primary",

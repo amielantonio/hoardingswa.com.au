@@ -1,0 +1,19 @@
+// Shared section options: inc/Core/Section.php + acf-json/group_starter_section_borders.json
+// Border top / bottom on any section block, in a dark or light colour. Off by default.
+// The sections use box-sizing: border-box, so a border never changes their height.
+
+.section-border--dark {
+  --section-border-color: rgb(28 28 28 / 0.15);
+}
+
+.section-border--light {
+  --section-border-color: rgb(255 255 255 / 0.15);
+}
+
+.section-border-top {
+  border-top: 1px solid var(--section-border-color);
+}
+
+.section-border-bottom {
+  border-bottom: 1px solid var(--section-border-color);
+}

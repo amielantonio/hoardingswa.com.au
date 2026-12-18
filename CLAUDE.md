@@ -27,6 +27,12 @@
   live in `acf-json/` and must be committed.
 - Vue islands: PHP renders `<div data-vue="Name" data-props="{json}">fallback</div>`;
   component is `src/frontend/components/Name.vue`.
+- Products: `inc/Core/Products.php` registers the `product` post type and the
+  `product_brand` (brand > range; breadcrumb/eyebrow first), `product_category` (mega menu columns), `product_industry` (parent = industry group)
+  and `product_availability` (fixed: For Hire, For Sale, Supply & Install) taxonomies.
+  Fields: `acf-json/group_starter_product_details.json`. Mega menu data: `Products::menu_columns()`.
+- Product page blocks MUST be named `products-<name>` (folder `blocks/products-<name>`,
+  block `acf/products-<name>`); they are auto-placed in the "Products" inserter category.
 - Design tokens live in `theme.json`; `src/styles/app.css` maps them to Tailwind.
   Admin Tailwind is prefixed `tw:`.
 

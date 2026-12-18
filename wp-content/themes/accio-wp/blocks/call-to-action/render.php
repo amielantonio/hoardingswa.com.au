@@ -17,6 +17,7 @@
  */
 
 use Starter\Core\Button;
+use Starter\Core\Section;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -65,7 +66,7 @@ $islandProps = array(
 );
 
 $wrapper = array(
-	'class' => 'call-to-action ' . $backgroundClasses[ $sectionBackground ] . ' ' . $textClasses[ $textColor ],
+	'class' => Section::classes( array( 'call-to-action', $backgroundClasses[ $sectionBackground ], $textClasses[ $textColor ] ) ),
 );
 ?>
 <section <?php echo get_block_wrapper_attributes( $wrapper ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>

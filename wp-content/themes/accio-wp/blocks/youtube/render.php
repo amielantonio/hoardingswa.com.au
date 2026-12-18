@@ -18,6 +18,7 @@
  * @var int    $post_id    Current post.
  */
 
+use Starter\Core\Section;
 use Starter\Core\YouTube;
 
 defined( 'ABSPATH' ) || exit;
@@ -79,7 +80,7 @@ if ( '' !== $videoId ) {
 	);
 }
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => implode( ' ', $wrapperClasses ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => Section::classes( $wrapperClasses ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="youtube-block__frame <?php echo esc_attr( $ratioClasses[ $aspectRatio ] ); ?>">
 		<?php if ( $islandProps ) : ?>
 			<div class="youtube-block__player" data-vue="YouTubePlayer" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">

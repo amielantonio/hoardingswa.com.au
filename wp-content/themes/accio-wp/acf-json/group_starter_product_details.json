@@ -21,6 +21,27 @@
             "selected": 0
         },
         {
+            "key": "field_starter_product_eyebrow",
+            "label": "Eyebrow",
+            "name": "eyebrow",
+            "aria-label": "",
+            "type": "text",
+            "instructions": "Small label above the product name, e.g. the brand or range (Titan Hoarding Systems). Leave empty to show the product's Brand / Range (or its category if it has none).",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": 60,
+            "placeholder": "",
+            "prepend": "",
+            "append": "",
+            "allow_in_bindings": 1
+        },
+        {
             "key": "field_starter_product_description",
             "label": "Description",
             "name": "description",
@@ -265,5 +286,5 @@
     "description": "Fields for the Products post type. Title is the post title; availability, categories and industries are taxonomies in the sidebar.",
     "show_in_rest": 1,
     "display_title": "",
-    "modified": 1797640000
+    "modified": 1797670000
 }

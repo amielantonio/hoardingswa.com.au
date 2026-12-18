@@ -2,18 +2,135 @@
   "key": "group_starter_faq_block",
   "title": "Block: FAQ",
   "fields": [
-    { "key": "field_starter_faq_heading", "label": "Heading", "name": "heading", "type": "text" },
+    {
+      "key": "field_starter_faq_tab_content",
+      "label": "Content",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_starter_faq_background",
+      "label": "Background",
+      "name": "background",
+      "type": "button_group",
+      "required": 1,
+      "choices": {
+        "gray": "Gray",
+        "light": "Light",
+        "dark": "Dark"
+      },
+      "default_value": "gray",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_faq_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text",
+      "instructions": "Small uppercase label above the title, e.g. FAQ.",
+      "default_value": "FAQ",
+      "maxlength": 60
+    },
+    {
+      "key": "field_starter_faq_heading",
+      "label": "Title",
+      "name": "heading",
+      "type": "text"
+    },
+    {
+      "key": "field_starter_faq_description",
+      "label": "Description",
+      "name": "description",
+      "type": "textarea",
+      "rows": 4,
+      "new_lines": ""
+    },
     {
       "key": "field_starter_faq_items",
-      "label": "Items",
+      "label": "Questions",
       "name": "items",
       "type": "repeater",
+      "required": 1,
+      "min": 1,
+      "max": 0,
       "layout": "block",
       "button_label": "Add question",
+      "collapsed": "field_starter_faq_question",
       "sub_fields": [
-        { "key": "field_starter_faq_question", "label": "Question", "name": "question", "type": "text", "parent_repeater": "field_starter_faq_items" },
-        { "key": "field_starter_faq_answer", "label": "Answer", "name": "answer", "type": "wysiwyg", "toolbar": "basic", "media_upload": 0, "parent_repeater": "field_starter_faq_items" }
+        {
+          "key": "field_starter_faq_question",
+          "label": "Question",
+          "name": "question",
+          "type": "text",
+          "required": 1,
+          "parent_repeater": "field_starter_faq_items"
+        },
+        {
+          "key": "field_starter_faq_answer",
+          "label": "Answer",
+          "name": "answer",
+          "type": "wysiwyg",
+          "tabs": "all",
+          "toolbar": "basic",
+          "media_upload": 0,
+          "delay": 1,
+          "parent_repeater": "field_starter_faq_items"
+        }
       ]
+    },
+    {
+      "key": "field_starter_faq_index",
+      "label": "Section number",
+      "name": "index",
+      "type": "text",
+      "maxlength": 4,
+      "instructions": "The large faint number at the bottom left, e.g. 06. Leave empty to hide it."
+    },
+    {
+      "key": "field_starter_faq_tab_behaviour",
+      "label": "Accordion",
+      "name": "",
+      "type": "tab",
+      "placement": "top",
+      "endpoint": 0
+    },
+    {
+      "key": "field_starter_faq_open_on_load",
+      "label": "Open on page load",
+      "name": "open_on_load",
+      "type": "button_group",
+      "choices": {
+        "none": "All closed",
+        "first": "First one open",
+        "all": "All open"
+      },
+      "default_value": "first",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_faq_allow_multiple",
+      "label": "Allow several open at once",
+      "name": "allow_multiple",
+      "type": "true_false",
+      "instructions": "Off: opening a question closes the one that was open. Always on with \"All open\".",
+      "default_value": 0,
+      "ui": 1,
+      "conditional_logic": [[{ "field": "field_starter_faq_open_on_load", "operator": "!=", "value": "all" }]]
+    },
+    {
+      "key": "field_starter_faq_schema",
+      "label": "FAQ rich results",
+      "name": "faq_schema",
+      "type": "true_false",
+      "instructions": "Marks the questions up as a schema.org FAQPage for search engines. Use it on one FAQ block per page only.",
+      "default_value": 1,
+      "ui": 1
     }
   ],
   "location": [[{ "param": "block", "operator": "==", "value": "acf/faq" }]],
@@ -22,5 +139,5 @@
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1766000000
+  "modified": 1797724800
 }

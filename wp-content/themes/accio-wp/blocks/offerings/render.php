@@ -15,6 +15,7 @@
  */
 
 use Starter\Core\Button;
+use Starter\Core\Section;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -44,7 +45,7 @@ if ( '' === $sectionTitle || ! $offerings ) {
 
 $islandProps = array( 'offerings' => $offerings );
 ?>
-<section <?php echo get_block_wrapper_attributes( array( 'class' => 'offerings' ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
+<section <?php echo get_block_wrapper_attributes( array( 'class' => Section::classes( array( 'offerings' ) ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<h2 class="offerings-title"><?php echo esc_html( $sectionTitle ); ?></h2>
 
 	<div data-vue="Offerings" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">

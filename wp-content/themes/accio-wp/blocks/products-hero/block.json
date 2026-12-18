@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/products-hero",
+  "title": "Product Hero",
+  "description": "Top of a product page: breadcrumbs, main image, name, description and the enquiry buttons for the product's availability. Placed in the Single Product template.",
+  "category": "products",
+  "icon": "products",
+  "keywords": ["product", "hero", "breadcrumbs", "quote", "hire"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false,
+    "anchor": true
+  }
+}

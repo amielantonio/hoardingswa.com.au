@@ -70,6 +70,7 @@ $btn-font-sizes: (
   border: 1px solid var(--btn-border);
   background-color: var(--btn-bg);
   color: var(--btn-text);
+  font-family: inherit; // <button> elements don't inherit it by default.
   font-size: map.get($btn-font-sizes, md);
   font-weight: 600;
   line-height: 1.2;
@@ -99,6 +100,18 @@ $btn-font-sizes: (
     }
   }
 
+  // Transparent with yellow border, black text; yellow bg on hover.
+  &--outline-primary {
+    --btn-bg: transparent;
+    --btn-border: var(--yellow);
+    --btn-text: var(--black);
+
+    &:hover,
+    &:focus-visible {
+      --btn-bg: var(--yellow);
+    }
+  }
+
   // Transparent with white border and text; white bg and black text on hover.
   &--outline-light {
     --btn-bg: transparent;
@@ -109,6 +122,19 @@ $btn-font-sizes: (
     &:focus-visible {
       --btn-bg: var(--white);
       --btn-text: var(--black);
+    }
+  }
+
+  // Transparent with dark border and text; dark bg and white text on hover.
+  &--outline-dark {
+    --btn-bg: transparent;
+    --btn-border: var(--black);
+    --btn-text: var(--black);
+
+    &:hover,
+    &:focus-visible {
+      --btn-bg: var(--black);
+      --btn-text: var(--white);
     }
   }
 

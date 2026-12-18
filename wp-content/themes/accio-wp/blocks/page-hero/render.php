@@ -15,6 +15,8 @@
  */
 
 
+use Starter\Core\Section;
+
 defined( 'ABSPATH' ) || exit;
 
 // On the front end the template renders for the queried page; in the editor use the block's post.
@@ -41,7 +43,7 @@ if ( '' === $sectionTitle ) {
 	return;
 }
 
-$wrapper = array( 'class' => 'page-hero alignfull' );
+$wrapper = array( 'class' => Section::classes( array( 'page-hero', 'alignfull' ) ) );
 if ( '' !== $backgroundUrl ) {
 	// get_block_wrapper_attributes() escapes the attribute value.
 	$wrapper['style'] = '--page-hero-image: url("' . esc_url( $backgroundUrl ) . '");';

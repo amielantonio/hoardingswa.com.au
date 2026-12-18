@@ -3,18 +3,24 @@
   "apiVersion": 3,
   "name": "acf/faq",
   "title": "FAQ",
-  "description": "Collapsible questions and answers, powered by a Vue island.",
-  "category": "text",
+  "description": "Eyebrow, title and description on the left, an accordion of questions on the right.",
+  "category": "design",
   "icon": "editor-help",
-  "keywords": ["faq", "accordion", "questions"],
+  "keywords": ["faq", "accordion", "questions", "answers"],
   "acf": {
     "mode": "preview",
     "blockVersion": 3,
     "renderTemplate": "render.php"
   },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
   "supports": {
     "align": ["wide", "full"],
     "anchor": true,
-    "spacing": { "margin": true, "padding": true }
+    "html": false
   }
 }
