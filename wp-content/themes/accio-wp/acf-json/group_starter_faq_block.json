@@ -54,8 +54,9 @@
       "label": "Questions",
       "name": "items",
       "type": "repeater",
-      "required": 1,
-      "min": 1,
+      "instructions": "On the Product FAQ block these are the general questions, shown on products without their own FAQs.",
+      "required": 0,
+      "min": 0,
       "max": 0,
       "layout": "block",
       "button_label": "Add question",
@@ -133,11 +134,14 @@
       "ui": 1
     }
   ],
-  "location": [[{ "param": "block", "operator": "==", "value": "acf/faq" }]],
+  "location": [
+    [{ "param": "block", "operator": "==", "value": "acf/faq" }],
+    [{ "param": "block", "operator": "==", "value": "acf/products-faq" }]
+  ],
   "menu_order": 0,
   "position": "normal",
   "style": "default",
   "active": true,
   "show_in_rest": 0,
-  "modified": 1797724800
+  "modified": 1797724801
 }

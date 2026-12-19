@@ -5,7 +5,7 @@ type Loader = () => Promise<unknown>;
 /**
  * Vue "islands": PHP renders markup like
  *
- *   <div data-vue="Accordion" data-props='{"items":[...]}'> ...fallback HTML... </div>
+ *   <div data-vue="FaqAccordion" data-props='{"questions":[...]}'> ...fallback HTML... </div>
  *
  * and this mounts the matching component on top of it. Only the components used on
  * a page are downloaded (each .vue file is its own lazy chunk).

@@ -41,8 +41,11 @@ $sectionTitle       = trim( (string) get_field( 'heading' ) );
 $sectionDescription = trim( (string) get_field( 'description' ) );
 $sectionIndex       = trim( (string) get_field( 'index' ) );
 
+// The Product FAQ block (blocks/products-faq) sets $faqRows to the product's questions
+// before including this file; otherwise use the block's own questions.
+$faqRows   = isset( $faqRows ) ? (array) $faqRows : (array) get_field( 'items' );
 $questions = array();
-foreach ( (array) get_field( 'items' ) as $row ) {
+foreach ( $faqRows as $row ) {
 	$questionText = trim( wp_strip_all_tags( (string) ( $row['question'] ?? '' ) ) );
 	if ( '' === $questionText ) {
 		continue;

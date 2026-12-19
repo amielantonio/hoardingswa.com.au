@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/products-location",
+  "title": "Product Location",
+  "description": "Static section: map of Australia with Western Australia and Perth highlighted, beside the 'Local knowledge. Certified protection.' text. Placed in the Single Product template.",
+  "category": "products",
+  "icon": "location-alt",
+  "keywords": ["product", "map", "perth", "western australia", "local"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false,
+    "anchor": true
+  }
+}

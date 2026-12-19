@@ -4,20 +4,22 @@
 withDefaults(
   defineProps<{
     sectionTitle: string;
-    sectionSubtitle?: string;
-    /** HTML, sanitised with wp_kses_post() in PHP. */
-    sectionContent?: string;
+    sectionEyebrow?: string;
+    sectionDescription?: string;
   }>(),
-  { sectionSubtitle: '', sectionContent: '' },
+  { sectionEyebrow: '', sectionDescription: '' },
 );
 </script>
 
 <template>
   <div class="page-hero__content">
-    <h1 class="page-hero__title">{{ sectionTitle }}</h1>
+    <p v-if="sectionEyebrow" class="page-hero__eyebrow">{{ sectionEyebrow }}</p>
+    <hr v-else class="page-hero__rule" />
 
-    <p v-if="sectionSubtitle" class="page-hero__subtitle">{{ sectionSubtitle }}</p>
+    <div class="page-hero__row">
+      <h1 class="page-hero__title">{{ sectionTitle }}</h1>
 
-    <div v-if="sectionContent" class="page-hero__body" v-html="sectionContent" />
+      <p v-if="sectionDescription" class="page-hero__description">{{ sectionDescription }}</p>
+    </div>
   </div>
 </template>

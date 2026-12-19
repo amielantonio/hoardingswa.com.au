@@ -1,0 +1,180 @@
+// Contact block: blocks/contact/render.php + src/frontend/components/ContactDetails.vue
+//
+//   | EYEBROW                      |  gap  | ┌──────────────────────────────┐ |
+//   | Big title                    |       | │ 01                           │ |
+//   | Description                  |       | │ Form title                   │ |
+//   | ──────────────────────────── |       | │ [shortcode form]             │ |
+//   | icon  LABEL / value          |       | │                              │ |
+//   | ──────────────────────────── |       | └──────────────────────────────┘ |
+//   | Closing text                 |       |                                  |
+//
+// Only the form container is styled here; Ninja Forms field styles come later.
+
+$contact-tablet: 1024px;
+
+.contact {
+  --contact-accent: var(--v2-yellow, var(--yellow));
+  --contact-rule: rgb(28 28 28 / 0.12);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  margin-block: 0;
+  padding: 130px 5vw;
+  background-color: var(--lighter-gray);
+  color: var(--dark-gray);
+
+  &__container {
+    display: grid;
+    grid-template-columns: minmax(0, 620px) minmax(0, 760px);
+    justify-content: space-between;
+    align-items: start;
+    gap: 4rem;
+    max-width: var(--wp--style--global--wide-size, 1530px);
+    margin-inline: auto;
+
+    @media (max-width: $contact-tablet) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__eyebrow {
+    margin: 0;
+    color: var(--contact-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__title {
+    margin: 32px 0 0;
+    color: var(--charcoal);
+    font-size: clamp(48px, 5vw, 84px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.075em;
+    white-space: pre-line; // Keeps the editor's line breaks.
+  }
+
+  &__description,
+  &__closing {
+    max-width: 620px;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  &__description {
+    margin-top: 40px;
+  }
+
+  &__list {
+    margin: 48px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--contact-rule);
+  }
+
+  // Icon on the left, spanning the label and value rows.
+  &__item {
+    display: grid;
+    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    row-gap: 6px;
+    padding: 26px 0;
+    border-bottom: 1px solid var(--contact-rule);
+  }
+
+  &__icon {
+    grid-row: 1 / span 2;
+    display: flex;
+    color: var(--contact-accent);
+
+    svg {
+      width: 22px;
+      height: 22px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.5px;
+    }
+  }
+
+  &__label {
+    color: var(--charcoal);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  &__value {
+    color: var(--black);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    &--highlight {
+      color: var(--contact-accent);
+    }
+  }
+
+  a.contact__value:hover,
+  a.contact__value:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  &__closing {
+    margin-top: 48px;
+  }
+
+  // Form panel.
+  &__panel {
+    box-sizing: border-box;
+    padding: clamp(40px, 4.6vw, 70px);
+    padding-bottom: clamp(48px, 4.6vw, 70px);
+    background-color: var(--charcoal);
+    color: var(--white);
+  }
+
+  &__index {
+    margin: 0;
+    color: var(--contact-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+  }
+
+  &__form-title {
+    max-width: 480px;
+    margin: 48px 0 0;
+    color: var(--white);
+    font-size: clamp(36px, 3.6vw, 60px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.075em;
+  }
+
+  &__form {
+    margin-top: 48px;
+    color: rgb(255 255 255 / 0.85);
+    font-size: 15px;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  &__form-placeholder {
+    margin: 0;
+    padding: 24px;
+    border: 1px dashed rgb(255 255 255 / 0.3);
+    font-size: 14px;
+  }
+}

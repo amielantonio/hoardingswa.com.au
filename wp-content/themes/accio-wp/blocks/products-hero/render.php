@@ -30,22 +30,10 @@ use Starter\Core\Products;
 
 defined( 'ABSPATH' ) || exit;
 
-// On the front end the template renders for the queried product. In the editor (Site Editor
-// template, no product in context) preview the latest product instead.
-$productId = is_singular( Products::POST_TYPE ) ? (int) get_queried_object_id() : (int) $post_id;
-if ( Products::POST_TYPE !== get_post_type( $productId ) && $is_preview ) {
-	$latest    = get_posts(
-		array(
-			'post_type'      => Products::POST_TYPE,
-			'posts_per_page' => 1,
-			'fields'         => 'ids',
-			'no_found_rows'  => true,
-		)
-	);
-	$productId = $latest ? (int) $latest[0] : 0;
-}
+// The queried product; in the editor, the latest product as a preview.
+$productId = Products::current_id( (int) $post_id, (bool) $is_preview );
 
-if ( ! $productId || Products::POST_TYPE !== get_post_type( $productId ) ) {
+if ( ! $productId ) {
 	if ( $is_preview ) {
 		echo '<p>' . esc_html__( 'Product hero: shows the product name, image, description and enquiry buttons. Add a product to preview it.', 'starter' ) . '</p>';
 	}

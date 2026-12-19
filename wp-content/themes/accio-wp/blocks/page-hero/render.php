@@ -4,16 +4,21 @@
  *
  * Placed directly in templates/page.html. Content comes from the "Page hero"
  * fields on each page (acf-json/group_starter_page_hero.json; every page except
- * the homepage). Background is rendered here; the text is the Vue island
+ * the homepage):
+ *  - Eyebrow      optional label above the title, on a hairline rule.
+ *  - Title        override; falls back to the page title.
+ *  - Description  falls back to the page excerpt, if any.
+ * The background is the page's featured image under a dark gradient.
+ *
+ * Background is rendered here; the text is the Vue island
  * src/frontend/components/PageHero.vue, with the same markup below as the
- * no-JS / editor fallback.
+ * no-JS / editor fallback. Styles: src/styles/blocks/_page-hero.scss.
  *
  * @var array  $block      Block settings and attributes.
  * @var string $content    Inner content (unused).
  * @var bool   $is_preview True in the editor.
  * @var int    $post_id    Current post.
  */
-
 
 use Starter\Core\Section;
 
@@ -23,22 +28,20 @@ defined( 'ABSPATH' ) || exit;
 $pageId = is_singular() ? (int) get_queried_object_id() : (int) $post_id;
 $isPage = $pageId && 'page' === get_post_type( $pageId );
 
-// Page title (and excerpt, if pages ever get one) are the fallbacks for empty fields.
-$pageTitle    = $isPage ? (string) get_the_title( $pageId ) : '';
-$pageSubtitle = $isPage && has_excerpt( $pageId ) ? (string) get_the_excerpt( $pageId ) : '';
+$pageTitle   = $isPage ? (string) get_the_title( $pageId ) : '';
+$pageExcerpt = $isPage && has_excerpt( $pageId ) ? (string) get_the_excerpt( $pageId ) : '';
 
-$sectionTitle    = $isPage ? trim( (string) get_field( 'page_hero_title', $pageId ) ) : '';
-$sectionTitle    = '' !== $sectionTitle ? $sectionTitle : $pageTitle;
-$sectionSubtitle = $isPage ? trim( (string) get_field( 'page_hero_subtitle', $pageId ) ) : '';
-$sectionSubtitle = '' !== $sectionSubtitle ? $sectionSubtitle : $pageSubtitle;
-$sectionContent  = $isPage ? trim( wp_kses_post( (string) get_field( 'page_hero_content', $pageId ) ) ) : '';
+$sectionEyebrow     = $isPage ? trim( (string) get_field( 'page_hero_eyebrow', $pageId ) ) : '';
+$sectionTitle       = $isPage ? trim( (string) get_field( 'page_hero_title', $pageId ) ) : '';
+$sectionTitle       = '' !== $sectionTitle ? $sectionTitle : $pageTitle;
+$sectionDescription = $isPage ? trim( (string) get_field( 'page_hero_description', $pageId ) ) : '';
+$sectionDescription = '' !== $sectionDescription ? $sectionDescription : $pageExcerpt;
 
-$backgroundId  = $isPage ? (int) get_field( 'page_hero_background_image', $pageId ) : 0;
-$backgroundUrl = $backgroundId ? (string) wp_get_attachment_image_url( $backgroundId, 'full' ) : '';
+$backgroundUrl = $isPage ? (string) get_the_post_thumbnail_url( $pageId, 'full' ) : '';
 
 if ( '' === $sectionTitle ) {
 	if ( $is_preview ) {
-		echo '<p>' . esc_html__( 'Page hero: shows the page title, subtitle and background set on each page.', 'starter' ) . '</p>';
+		echo '<p>' . esc_html__( 'Page hero: shows the page title, eyebrow, description and featured image set on each page.', 'starter' ) . '</p>';
 	}
 	return;
 }
@@ -50,23 +53,27 @@ if ( '' !== $backgroundUrl ) {
 }
 
 $islandProps = array(
-	'sectionTitle'    => $sectionTitle,
-	'sectionSubtitle' => $sectionSubtitle,
-	'sectionContent'  => $sectionContent,
+	'sectionEyebrow'     => $sectionEyebrow,
+	'sectionTitle'       => $sectionTitle,
+	'sectionDescription' => $sectionDescription,
 );
 ?>
 <section <?php echo get_block_wrapper_attributes( $wrapper ); // phpcs:ignore WordPress.Security.EscapeOutput ?>>
 	<div class="page-hero__inner" data-vue="PageHero" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">
 		<div class="page-hero__content">
-			<h1 class="page-hero__title"><?php echo esc_html( $sectionTitle ); ?></h1>
-
-			<?php if ( '' !== $sectionSubtitle ) : ?>
-				<p class="page-hero__subtitle"><?php echo esc_html( $sectionSubtitle ); ?></p>
+			<?php if ( '' !== $sectionEyebrow ) : ?>
+				<p class="page-hero__eyebrow"><?php echo esc_html( $sectionEyebrow ); ?></p>
+			<?php else : ?>
+				<hr class="page-hero__rule" />
 			<?php endif; ?>
 
-			<?php if ( '' !== $sectionContent ) : ?>
-				<div class="page-hero__body"><?php echo wp_kses_post( $sectionContent ); ?></div>
-			<?php endif; ?>
+			<div class="page-hero__row">
+				<h1 class="page-hero__title"><?php echo esc_html( $sectionTitle ); ?></h1>
+
+				<?php if ( '' !== $sectionDescription ) : ?>
+					<p class="page-hero__description"><?php echo esc_html( $sectionDescription ); ?></p>
+				<?php endif; ?>
+			</div>
 		</div>
 	</div>
 </section>

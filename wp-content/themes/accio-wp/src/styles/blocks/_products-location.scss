@@ -1,0 +1,68 @@
+// Product Location: blocks/products-location/render.php
+// Dark section: map of Australia (left), local-knowledge text (right).
+
+$pl-tablet: 1024px;
+
+.products-location {
+  box-sizing: border-box; // Tailwind preflight is off.
+  margin-block: 0;
+  padding: clamp(72px, 7vw, 120px) 5vw;
+  background-color: var(--charcoal);
+  color: var(--white);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: clamp(3rem, 6vw, 100px);
+    align-items: center;
+    max-width: 1440px;
+    margin-inline: auto;
+  }
+
+  &__media {
+    display: flex;
+    justify-content: center;
+  }
+
+  &__map {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+  }
+
+  &__content {
+    max-width: 580px;
+  }
+
+  &__title {
+    margin: 0;
+    color: var(--white);
+    font-size: clamp(32px, 3vw, 48px);
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.03em;
+  }
+
+  &__text {
+    margin: 32px 0 0;
+    color: rgb(255 255 255 / 0.72);
+    font-size: clamp(15px, 1.1vw, 17px);
+    line-height: 1.85;
+  }
+
+  @media (max-width: $pl-tablet) {
+    &__grid {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 48px;
+    }
+
+    &__map {
+      max-width: 340px;
+    }
+
+    &__content {
+      max-width: 640px;
+    }
+  }
+}

@@ -263,6 +263,243 @@
                     "allow_in_bindings": 1
                 }
             ]
+        },
+        {
+            "key": "field_starter_product_tab_features",
+            "label": "Features",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_starter_product_features",
+            "label": "Features",
+            "name": "features",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Key selling points, shown as a list with icons next to the features image. Leave empty to hide the section.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0,
+            "max": 8,
+            "layout": "block",
+            "button_label": "Add feature",
+            "collapsed": "field_starter_product_feature_title",
+            "rows_per_page": 20,
+            "allow_in_bindings": 0,
+            "sub_fields": [
+                {
+                    "key": "field_starter_product_feature_icon",
+                    "label": "Icon",
+                    "name": "icon",
+                    "aria-label": "",
+                    "type": "select",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "25",
+                        "class": "",
+                        "id": ""
+                    },
+                    "choices": {
+                        "shield-check": "Shield (compliance)",
+                        "gear": "Gear (engineered)",
+                        "wrench": "Wrench (installation)",
+                        "width": "Arrows (size / span)",
+                        "height": "Height",
+                        "award": "Award (certified)",
+                        "check": "Check",
+                        "star": "Star",
+                        "wind": "Wind",
+                        "users": "People",
+                        "clock": "Clock (fast)",
+                        "truck": "Truck (delivery)",
+                        "layers": "Layers (modular)"
+                    },
+                    "default_value": "check",
+                    "return_format": "value",
+                    "allow_null": 0,
+                    "multiple": 0,
+                    "ui": 0,
+                    "ajax": 0,
+                    "placeholder": "",
+                    "parent_repeater": "field_starter_product_features",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_starter_product_feature_title",
+                    "label": "Title",
+                    "name": "title",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "75",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": 80,
+                    "placeholder": "AS4687 Compliance",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_starter_product_features",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_starter_product_feature_text",
+                    "label": "Text",
+                    "name": "text",
+                    "aria-label": "",
+                    "type": "textarea",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": 200,
+                    "rows": 2,
+                    "placeholder": "Exceeds required standards for maximum safety.",
+                    "new_lines": "",
+                    "parent_repeater": "field_starter_product_features",
+                    "allow_in_bindings": 0
+                }
+            ]
+        },
+        {
+            "key": "field_starter_product_features_image",
+            "label": "Features image",
+            "name": "features_image",
+            "aria-label": "",
+            "type": "image",
+            "instructions": "Shown beside the features, e.g. the product from several angles. Transparent PNG or a white background works best. Leave empty to show the list on its own.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "return_format": "id",
+            "library": "all",
+            "min_width": "",
+            "min_height": "",
+            "min_size": "",
+            "max_width": "",
+            "max_height": "",
+            "max_size": "",
+            "mime_types": "jpg, jpeg, png, webp, avif",
+            "preview_size": "medium",
+            "allow_in_bindings": 0
+        },
+        {
+            "key": "field_starter_product_tab_faqs",
+            "label": "FAQs",
+            "name": "",
+            "aria-label": "",
+            "type": "tab",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "key": "field_starter_product_faqs",
+            "label": "FAQs",
+            "name": "faqs",
+            "aria-label": "",
+            "type": "repeater",
+            "instructions": "Questions about this product. Leave empty to show the general questions set on the Product FAQ block in the Single Product template.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "min": 0,
+            "max": 0,
+            "layout": "block",
+            "button_label": "Add question",
+            "collapsed": "field_starter_product_faq_question",
+            "rows_per_page": 20,
+            "allow_in_bindings": 0,
+            "sub_fields": [
+                {
+                    "key": "field_starter_product_faq_question",
+                    "label": "Question",
+                    "name": "question",
+                    "aria-label": "",
+                    "type": "text",
+                    "instructions": "",
+                    "required": 1,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "maxlength": "",
+                    "placeholder": "",
+                    "prepend": "",
+                    "append": "",
+                    "parent_repeater": "field_starter_product_faqs",
+                    "allow_in_bindings": 0
+                },
+                {
+                    "key": "field_starter_product_faq_answer",
+                    "label": "Answer",
+                    "name": "answer",
+                    "aria-label": "",
+                    "type": "wysiwyg",
+                    "instructions": "",
+                    "required": 0,
+                    "conditional_logic": 0,
+                    "wrapper": {
+                        "width": "",
+                        "class": "",
+                        "id": ""
+                    },
+                    "default_value": "",
+                    "tabs": "all",
+                    "toolbar": "basic",
+                    "media_upload": 0,
+                    "delay": 1,
+                    "parent_repeater": "field_starter_product_faqs",
+                    "allow_in_bindings": 0
+                }
+            ]
         }
     ],
     "location": [
@@ -286,5 +523,5 @@
     "description": "Fields for the Products post type. Title is the post title; availability, categories and industries are taxonomies in the sidebar.",
     "show_in_rest": 1,
     "display_title": "",
-    "modified": 1797670000
+    "modified": 1797690000
 }

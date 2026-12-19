@@ -205,6 +205,32 @@ final class Products implements Module {
 	}
 
 	/**
+	 * The product a products-* block renders for: the queried product on the front end.
+	 * In the editor (Site Editor template, no product in context) it previews the latest
+	 * product instead. Returns 0 when there is none.
+	 *
+	 * @param int  $post_id    The block's $post_id.
+	 * @param bool $is_preview The block's $is_preview.
+	 */
+	public static function current_id( int $post_id, bool $is_preview ): int {
+		$product_id = is_singular( self::POST_TYPE ) ? (int) get_queried_object_id() : $post_id;
+
+		if ( self::POST_TYPE !== get_post_type( $product_id ) && $is_preview ) {
+			$latest     = get_posts(
+				array(
+					'post_type'      => self::POST_TYPE,
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'no_found_rows'  => true,
+				)
+			);
+			$product_id = $latest ? (int) $latest[0] : 0;
+		}
+
+		return $product_id && self::POST_TYPE === get_post_type( $product_id ) ? $product_id : 0;
+	}
+
+	/**
 	 * Availability slugs of a product. A product with none is Supply & Install.
 	 *
 	 * @return string[] Subset of FOR_HIRE, FOR_SALE, SUPPLY_INSTALL.

@@ -1,9 +1,20 @@
 // Page Hero: blocks/page-hero/render.php + src/frontend/components/PageHero.vue
-// --page-hero-image is set inline by render.php when the page has a background image.
+// --page-hero-image is set inline by render.php from the page's featured image.
+//
+//   ─────────────────────────────────────────────────────────  (eyebrow rule)
+//   EYEBROW
+//
+//   Big                                   ┃ Description text
+//   Title                                 ┃ beside the title
+//
+// The title and description stack below $page-hero-stack.
 
 $page-hero-shade: rgb(28 28 28); // --black; a Sass value so the gradient can set alpha.
+$page-hero-stack: 900px;
 
 .page-hero {
+  --page-hero-accent: var(--v2-yellow, var(--yellow));
+
   box-sizing: border-box; // Tailwind preflight is off.
   margin-block: 0;
   padding: 190px 5vw 105px;
@@ -13,43 +24,62 @@ $page-hero-shade: rgb(28 28 28); // --black; a Sass value so the gradient can se
     var(--page-hero-image, none) 50% 48% / cover;
   background-color: var(--black);
 
-  &__inner {
-    max-width: var(--wp--style--global--wide-size, 80rem);
-    margin-inline: auto;
+  // &__inner {
+  //   max-width: var(--wp--style--global--wide-size, 80rem);
+  //   margin-inline: auto;
+  // }
+
+  // Eyebrow, or a bare rule when there is no eyebrow, so the layout keeps its top line.
+  &__eyebrow,
+  &__rule {
+    margin: 0;
+    border: 0;
+    border-top: 1px solid rgb(255 255 255 / 0.3);
   }
 
-  &__content {
-    max-width: 48rem;
+  &__eyebrow {
+    padding-top: 17px;
+    color: var(--page-hero-accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  &__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 3rem 5vw;
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+
+    @media (max-width: $page-hero-stack) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 
   &__title {
+    max-width: 900px;
     margin: 0;
     color: inherit;
-    font-size: var(--wp--preset--font-size--2-xl);
-    line-height: 1.1;
-    text-wrap: balance;
+    font-size: clamp(64px, 8.8vw, 136px);
+    font-weight: 700;
+    line-height: 0.82;
+    letter-spacing: -0.075em;
+    text-transform: none;
+    // The tight line-height clips descenders without a little room below.
+    padding-bottom: 0.06em;
   }
 
-  &__subtitle {
-    margin: 1rem 0 0;
-    font-size: var(--wp--preset--font-size--lg);
-    opacity: 0.85;
-  }
-
-  &__body {
-    margin-top: 1.5rem;
-    opacity: 0.9;
-
-    > :first-child {
-      margin-top: 0;
-    }
-
-    > :last-child {
-      margin-bottom: 0;
-    }
-
-    a {
-      color: inherit;
-    }
+  &__description {
+    flex: 0 1 600px;
+    max-width: 600px;
+    margin: 0 0 4px;
+    padding-left: 28px;
+    border-left: 2px solid var(--page-hero-accent);
+    color: rgb(255 255 255 / 0.76);
+    font-size: 14px;
+    line-height: 1.8;
   }
 }

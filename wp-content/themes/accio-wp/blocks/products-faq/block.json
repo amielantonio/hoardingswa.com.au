@@ -1,0 +1,28 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/products-faq",
+  "title": "Product FAQ",
+  "description": "The FAQ section with the product's own questions (the product's FAQs tab). Products without any show the general questions set on this block. Placed in the Single Product template.",
+  "category": "products",
+  "icon": "editor-help",
+  "keywords": ["product", "faq", "accordion", "questions"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "align": ["full"],
+    "anchor": true,
+    "html": false
+  }
+}

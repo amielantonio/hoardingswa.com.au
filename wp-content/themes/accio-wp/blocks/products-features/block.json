@@ -1,0 +1,22 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/products-features",
+  "title": "Product Features",
+  "description": "The product's key features as an icon list, beside the features image. Content comes from the product's Features tab. Placed in the Single Product template.",
+  "category": "products",
+  "icon": "list-view",
+  "keywords": ["product", "features", "benefits", "usp"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "supports": {
+    "inserter": false,
+    "multiple": false,
+    "html": false,
+    "align": false,
+    "anchor": true
+  }
+}

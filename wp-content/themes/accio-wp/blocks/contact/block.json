@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "acf/contact",
+  "title": "Contact",
+  "description": "Intro and the site's contact details on the left, an enquiry form (shortcode) in a dark panel on the right.",
+  "category": "design",
+  "icon": "email",
+  "keywords": ["contact", "enquiry", "form", "phone", "email", "address"],
+  "acf": {
+    "mode": "preview",
+    "blockVersion": 3,
+    "renderTemplate": "render.php"
+  },
+  "attributes": {
+    "align": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "align": ["wide", "full"],
+    "anchor": true,
+    "html": false
+  }
+}

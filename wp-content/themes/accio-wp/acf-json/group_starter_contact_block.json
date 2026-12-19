@@ -1,0 +1,93 @@
+{
+  "key": "group_starter_contact_block",
+  "title": "Block: Contact",
+  "fields": [
+    {
+      "key": "field_starter_contact_tab_intro",
+      "label": "Intro",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_starter_contact_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text",
+      "default_value": "Start a conversation"
+    },
+    {
+      "key": "field_starter_contact_heading",
+      "label": "Title",
+      "name": "heading",
+      "type": "textarea",
+      "instructions": "Line breaks are kept.",
+      "rows": 2,
+      "new_lines": "",
+      "default_value": "Get in Touch with Our Team"
+    },
+    {
+      "key": "field_starter_contact_description",
+      "label": "Description",
+      "name": "description",
+      "type": "textarea",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_starter_contact_address_label",
+      "label": "Address label",
+      "name": "address_label",
+      "type": "text",
+      "instructions": "Phone, email and address come from Site Options > Contact.",
+      "default_value": "Warehouse"
+    },
+    {
+      "key": "field_starter_contact_closing",
+      "label": "Closing text",
+      "name": "closing",
+      "type": "textarea",
+      "instructions": "Shown below the contact details.",
+      "rows": 3,
+      "new_lines": ""
+    },
+    {
+      "key": "field_starter_contact_tab_form",
+      "label": "Form",
+      "name": "",
+      "type": "tab",
+      "placement": "top"
+    },
+    {
+      "key": "field_starter_contact_form_index",
+      "label": "Form number",
+      "name": "form_index",
+      "type": "text",
+      "default_value": "01"
+    },
+    {
+      "key": "field_starter_contact_form_title",
+      "label": "Form title",
+      "name": "form_title",
+      "type": "text",
+      "default_value": "Tell us about your project"
+    },
+    {
+      "key": "field_starter_contact_form_shortcode",
+      "label": "Form shortcode",
+      "name": "form_shortcode",
+      "type": "text",
+      "instructions": "e.g. [ninja_form id=1]. Copy it from Ninja Forms > Dashboard."
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/contact" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "label_placement": "top",
+  "instruction_placement": "label",
+  "active": true,
+  "show_in_rest": 0,
+  "description": "Fields for blocks/contact.",
+  "modified": 1797724800
+}
