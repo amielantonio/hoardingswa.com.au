@@ -11,6 +11,7 @@
 
 $page-hero-shade: rgb(28 28 28); // --black; a Sass value so the gradient can set alpha.
 $page-hero-stack: 900px;
+$page-hero-mobile: 600px;
 
 .page-hero {
   --page-hero-accent: var(--v2-yellow, var(--yellow));
@@ -23,6 +24,17 @@ $page-hero-stack: 900px;
     linear-gradient(90deg, rgba($page-hero-shade, 0.97), rgba($page-hero-shade, 0.82)),
     var(--page-hero-image, none) 50% 48% / cover;
   background-color: var(--black);
+
+  // Less room on small screens; the top still clears the fixed header.
+  @media (max-width: $page-hero-stack) {
+    padding-top: 150px;
+    padding-bottom: 72px;
+  }
+
+  @media (max-width: $page-hero-mobile) {
+    padding-top: 130px;
+    padding-bottom: 56px;
+  }
 
   // &__inner {
   //   max-width: var(--wp--style--global--wide-size, 80rem);
@@ -56,6 +68,8 @@ $page-hero-stack: 900px;
     @media (max-width: $page-hero-stack) {
       flex-direction: column;
       align-items: flex-start;
+      gap: 2rem;
+      margin-top: 2.5rem;
     }
   }
 
@@ -81,5 +95,14 @@ $page-hero-stack: 900px;
     color: rgb(255 255 255 / 0.76);
     font-size: 14px;
     line-height: 1.8;
+
+    // Stacked, flex-basis would set the height, not the width.
+    @media (max-width: $page-hero-stack) {
+      flex: none;
+    }
+
+    @media (max-width: $page-hero-mobile) {
+      padding-left: 20px;
+    }
   }
 }

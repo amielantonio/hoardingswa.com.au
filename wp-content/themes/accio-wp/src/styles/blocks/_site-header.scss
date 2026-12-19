@@ -301,3 +301,137 @@ $nav-breakpoint: 1024px; // Below this the menu collapses behind the toggle.
     }
   }
 }
+
+// Call icon and Request a Quote button at the end of the nav ---------------
+// (Site Options > Header). The tooltip shows "Call: <number>" on hover / keyboard focus.
+
+.site-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 16px; // 24px between the icon and the button, after the icon's 8px padding.
+}
+
+.site-nav__call {
+  position: relative;
+  display: inline-flex;
+  padding: 8px;
+  color: $accent;
+  text-decoration: none;
+}
+
+.site-nav__call-icon {
+  display: flex;
+
+  svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    transition: transform $header-speed;
+  }
+}
+
+.site-nav__tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  z-index: 1;
+  padding: 7px 12px;
+  background-color: var(--black);
+  color: var(--white);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, -4px);
+  transition:
+    opacity $header-speed,
+    transform $header-speed,
+    visibility $header-speed;
+
+  // Small arrow pointing up at the icon.
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border: 5px solid transparent;
+    border-bottom-color: var(--black);
+  }
+}
+
+.site-nav__call:hover,
+.site-nav__call:focus-visible {
+  outline: none;
+
+  .site-nav__call-icon svg {
+    transform: rotate(-12deg);
+  }
+
+  .site-nav__tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+}
+
+.site-nav__call:focus-visible .site-nav__call-icon {
+  outline: 2px solid $accent;
+  outline-offset: 4px;
+}
+
+// Regular button, primary, a little more compact and uppercase to sit in the header.
+.site-nav__quote .btn {
+  min-height: 42px;
+  padding: 0 16px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: $nav-breakpoint + 1px) {
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  // 54px from the last menu item to the call icon, as in the design.
+  .site-nav__actions {
+    margin-left: 14px;
+  }
+}
+
+// Mobile panel: the actions sit under the menu; the call label is shown as text.
+@media (max-width: $nav-breakpoint) {
+  .site-nav__actions {
+    justify-content: space-between;
+    margin-top: 1.5rem;
+  }
+
+  .site-nav__call {
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+  }
+
+  .site-nav__tooltip {
+    position: static;
+    padding: 0;
+    background: none;
+    color: var(--black);
+    font-size: 14px;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+
+    &::before {
+      display: none;
+    }
+  }
+}

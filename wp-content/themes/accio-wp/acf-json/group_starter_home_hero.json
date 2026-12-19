@@ -61,6 +61,16 @@
       ]
     },
     {
+      "key": "field_starter_home_hero_logo",
+      "label": "Logo image",
+      "name": "home_hero_logo",
+      "type": "image",
+      "instructions": "Optional. Shown above the title, up to 500px wide. Set its alt text in the Media Library.",
+      "return_format": "id",
+      "preview_size": "medium",
+      "library": "all"
+    },
+    {
       "key": "field_starter_home_hero_title",
       "label": "Title",
       "name": "home_hero_title",

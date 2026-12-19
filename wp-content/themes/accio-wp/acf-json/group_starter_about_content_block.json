@@ -1,0 +1,161 @@
+{
+  "key": "group_starter_about_content_block",
+  "title": "Block: About Content",
+  "fields": [
+    {
+      "key": "field_starter_about_content_background",
+      "label": "Background",
+      "name": "background",
+      "type": "button_group",
+      "required": 1,
+      "choices": {
+        "light": "Light gray",
+        "white": "White",
+        "dark": "Dark"
+      },
+      "default_value": "light",
+      "return_format": "value",
+      "allow_null": 0,
+      "layout": "horizontal"
+    },
+    {
+      "key": "field_starter_about_content_eyebrow",
+      "label": "Eyebrow",
+      "name": "eyebrow",
+      "type": "text",
+      "instructions": "Small yellow label on the left, e.g. Engineered site protection.",
+      "maxlength": 60
+    },
+    {
+      "key": "field_starter_about_content_title",
+      "label": "Statement",
+      "name": "title",
+      "type": "textarea",
+      "instructions": "The large heading at the top. Optional.",
+      "rows": 2,
+      "new_lines": ""
+    },
+    {
+      "key": "field_starter_about_content_rows",
+      "label": "Rows",
+      "name": "rows",
+      "type": "repeater",
+      "instructions": "Each row is numbered 01, 02, … in order.",
+      "required": 1,
+      "min": 1,
+      "max": 0,
+      "layout": "block",
+      "button_label": "Add row",
+      "collapsed": "field_starter_about_content_row_heading",
+      "sub_fields": [
+        {
+          "key": "field_starter_about_content_row_heading",
+          "label": "Heading",
+          "name": "heading",
+          "type": "text",
+          "required": 1,
+          "parent_repeater": "field_starter_about_content_rows"
+        },
+        {
+          "key": "field_starter_about_content_row_content",
+          "label": "Text",
+          "name": "content",
+          "type": "wysiwyg",
+          "tabs": "all",
+          "toolbar": "basic",
+          "media_upload": 0,
+          "delay": 1,
+          "parent_repeater": "field_starter_about_content_rows"
+        },
+        {
+          "key": "field_starter_about_content_row_button",
+          "label": "Button",
+          "name": "button",
+          "type": "link",
+          "instructions": "Optional. The link text becomes the button label.",
+          "return_format": "array",
+          "wrapper": { "width": "34", "class": "", "id": "" },
+          "parent_repeater": "field_starter_about_content_rows"
+        },
+        {
+          "key": "field_starter_about_content_row_button_kind",
+          "label": "Button design",
+          "name": "button_kind",
+          "type": "select",
+          "choices": {
+            "button": "Regular button",
+            "link-arrow": "Link with arrow",
+            "button-arrow": "Button with arrow"
+          },
+          "default_value": "link-arrow",
+          "return_format": "value",
+          "allow_null": 0,
+          "multiple": 0,
+          "ui": 0,
+          "wrapper": { "width": "33", "class": "", "id": "" },
+          "conditional_logic": [[{ "field": "field_starter_about_content_row_button", "operator": "!=empty" }]],
+          "parent_repeater": "field_starter_about_content_rows"
+        },
+        {
+          "key": "field_starter_about_content_row_button_style",
+          "label": "Button colour",
+          "name": "button_style",
+          "type": "select",
+          "choices": {
+            "primary": "Primary (yellow)",
+            "outline-primary": "Outline primary (yellow border)",
+            "outline-light": "Outline light (white, for dark backgrounds)",
+            "outline-dark": "Outline dark (for light backgrounds)",
+            "dark": "Dark"
+          },
+          "default_value": "dark",
+          "return_format": "value",
+          "allow_null": 0,
+          "multiple": 0,
+          "ui": 0,
+          "wrapper": { "width": "33", "class": "", "id": "" },
+          "conditional_logic": [
+            [
+              { "field": "field_starter_about_content_row_button", "operator": "!=empty" },
+              { "field": "field_starter_about_content_row_button_kind", "operator": "!=", "value": "link-arrow" }
+            ]
+          ],
+          "parent_repeater": "field_starter_about_content_rows"
+        },
+        {
+          "key": "field_starter_about_content_row_button_color",
+          "label": "Link colour",
+          "name": "button_color",
+          "type": "select",
+          "instructions": "Turns yellow on hover.",
+          "choices": {
+            "inherit": "Same as surrounding text",
+            "dark": "Dark",
+            "light": "White",
+            "muted": "Gray"
+          },
+          "default_value": "dark",
+          "return_format": "value",
+          "allow_null": 0,
+          "multiple": 0,
+          "ui": 0,
+          "wrapper": { "width": "33", "class": "", "id": "" },
+          "conditional_logic": [
+            [
+              { "field": "field_starter_about_content_row_button", "operator": "!=empty" },
+              { "field": "field_starter_about_content_row_button_kind", "operator": "==", "value": "link-arrow" }
+            ]
+          ],
+          "parent_repeater": "field_starter_about_content_rows"
+        }
+      ]
+    }
+  ],
+  "location": [[{ "param": "block", "operator": "==", "value": "acf/about-content" }]],
+  "menu_order": 0,
+  "position": "normal",
+  "style": "default",
+  "active": true,
+  "show_in_rest": 0,
+  "modified": 1797811200
+}

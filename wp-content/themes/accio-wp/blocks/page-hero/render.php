@@ -2,7 +2,8 @@
 /**
  * Page Hero (inner pages).
  *
- * Placed directly in templates/page.html. Content comes from the "Page hero"
+ * Placed directly in templates/page.html and templates/home.html (blog index,
+ * which reads the fields of the "Posts page"). Content comes from the "Page hero"
  * fields on each page (acf-json/group_starter_page_hero.json; every page except
  * the homepage):
  *  - Eyebrow      optional label above the title, on a hairline rule.
@@ -24,8 +25,15 @@ use Starter\Core\Section;
 
 defined( 'ABSPATH' ) || exit;
 
-// On the front end the template renders for the queried page; in the editor use the block's post.
-$pageId = is_singular() ? (int) get_queried_object_id() : (int) $post_id;
+// On the front end the template renders for the queried page (the blog index uses the
+// "Posts page" set in Settings > Reading); in the editor use the block's post.
+if ( is_home() ) {
+	$pageId = (int) get_option( 'page_for_posts' );
+} elseif ( is_singular() ) {
+	$pageId = (int) get_queried_object_id();
+} else {
+	$pageId = (int) $post_id;
+}
 $isPage = $pageId && 'page' === get_post_type( $pageId );
 
 $pageTitle   = $isPage ? (string) get_the_title( $pageId ) : '';

@@ -69,7 +69,9 @@ withDefaults(
         >
           <!-- eslint-disable-next-line vue/no-v-html -- theme constant SVG from inc/Core/Icons.php -->
           <span class="site-footer__contact-icon" v-html="contact.iconSvg" />
-          <span :itemprop="contact.itemprop">{{ contact.label }}</span>
+          <span class="site-footer__contact-text" :itemprop="contact.itemprop">{{
+            contact.label
+          }}</span>
         </component>
       </li>
     </ul>

@@ -7,6 +7,7 @@
  * Layout and background are rendered here; the text and buttons are the
  * Vue island src/frontend/components/Hero.vue, with the same markup below
  * as the no-JS / editor fallback.
+ * An optional logo image (home_hero_logo) sits above the title.
  *
  * @var array  $block      Block settings and attributes.
  * @var string $content    Inner content (unused).
@@ -40,6 +41,23 @@ $backgroundType = 'color' === $heroField( 'home_hero_background_type' ) ? 'color
 $backgroundId   = 'image' === $backgroundType ? (int) $heroField( 'home_hero_background_image' ) : 0;
 $backgroundHex  = 'color' === $backgroundType ? sanitize_hex_color( (string) $heroField( 'home_hero_background_color' ) ) : null;
 
+// Optional logo image above the title. Its alt text comes from the Media Library.
+$logoId    = (int) $heroField( 'home_hero_logo' );
+$heroImage = null;
+if ( $logoId ) {
+	$logoSrc = wp_get_attachment_image_src( $logoId, 'full' );
+	if ( $logoSrc ) {
+		$heroImage = array(
+			'src'    => (string) $logoSrc[0],
+			'srcset' => (string) wp_get_attachment_image_srcset( $logoId, 'full' ),
+			'sizes'  => '(max-width: 500px) 100vw, 500px',
+			'width'  => (int) $logoSrc[1],
+			'height' => (int) $logoSrc[2],
+			'alt'    => trim( (string) get_post_meta( $logoId, '_wp_attachment_image_alt', true ) ),
+		);
+	}
+}
+
 $buttons = array();
 foreach ( (array) $heroField( 'home_hero_buttons' ) as $row ) {
 	$buttonLink = Button::link( $row['link'] ?? null );
@@ -62,6 +80,7 @@ if ( $backgroundHex ) {
 }
 
 $islandProps = array(
+	'heroImage'       => $heroImage,
 	'sectionTitle'    => $sectionTitle,
 	'sectionSubtitle' => $sectionSubtitle,
 	'buttons'         => $buttons,
@@ -96,6 +115,22 @@ $islandProps = array(
 
 	<div class="home-hero__inner" data-vue="Hero" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">
 		<div class="home-hero__content">
+			<?php if ( $heroImage ) : ?>
+				<img
+					class="home-hero__logo"
+					src="<?php echo esc_url( $heroImage['src'] ); ?>"
+					<?php if ( '' !== $heroImage['srcset'] ) : ?>
+						srcset="<?php echo esc_attr( $heroImage['srcset'] ); ?>"
+						sizes="<?php echo esc_attr( $heroImage['sizes'] ); ?>"
+					<?php endif; ?>
+					width="<?php echo esc_attr( (string) $heroImage['width'] ); ?>"
+					height="<?php echo esc_attr( (string) $heroImage['height'] ); ?>"
+					alt="<?php echo esc_attr( $heroImage['alt'] ); ?>"
+					loading="eager"
+					decoding="async"
+				/>
+			<?php endif; ?>
+
 			<h1 class="home-hero__title"><?php echo esc_html( $sectionTitle ); ?></h1>
 
 			<?php if ( '' !== $sectionSubtitle ) : ?>

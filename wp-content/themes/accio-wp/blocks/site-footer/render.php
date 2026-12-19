@@ -82,9 +82,13 @@ if ( '' !== $siteEmail ) {
 
 $officeAddress = $siteOption( 'office_address' );
 if ( '' !== $officeAddress ) {
+	// Site Options map link, else a Google Maps search for the address.
+	$mapUrl = esc_url_raw( $siteOption( 'office_map_url' ) );
+	$mapUrl = '' !== $mapUrl ? $mapUrl : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $officeAddress );
+
 	$contacts[] = array(
 		'label'    => $officeAddress,
-		'href'     => esc_url_raw( $siteOption( 'office_map_url' ) ),
+		'href'     => $mapUrl,
 		'itemprop' => 'address',
 		'iconSvg'  => Icons::svg( 'pin' ),
 		'external' => true,
@@ -150,12 +154,12 @@ $islandProps = array(
 										<?php echo $contact['external'] ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>
 									>
 										<span class="site-footer__contact-icon"><?php echo $contact['iconSvg']; // phpcs:ignore WordPress.Security.EscapeOutput -- Theme constant SVG from inc/Core/Icons.php. ?></span>
-										<span itemprop="<?php echo esc_attr( $contact['itemprop'] ); ?>"><?php echo esc_html( $contact['label'] ); ?></span>
+										<span class="site-footer__contact-text" itemprop="<?php echo esc_attr( $contact['itemprop'] ); ?>"><?php echo esc_html( $contact['label'] ); ?></span>
 									</a>
 								<?php else : ?>
 									<span class="site-footer__contact-link">
 										<span class="site-footer__contact-icon"><?php echo $contact['iconSvg']; // phpcs:ignore WordPress.Security.EscapeOutput -- Theme constant SVG from inc/Core/Icons.php. ?></span>
-										<span itemprop="<?php echo esc_attr( $contact['itemprop'] ); ?>"><?php echo esc_html( $contact['label'] ); ?></span>
+										<span class="site-footer__contact-text" itemprop="<?php echo esc_attr( $contact['itemprop'] ); ?>"><?php echo esc_html( $contact['label'] ); ?></span>
 									</span>
 								<?php endif; ?>
 							</li>

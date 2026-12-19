@@ -5,7 +5,6 @@ $breakpoint-sm: 600px;
 
 .home-hero {
   --home-hero-bg: var(--wp--preset--color--ink);
-  --home-hero-overlay: rgb(15 23 42 / 0.55);
 
   // Tailwind preflight is off, so set this here: min-height must include the padding.
   box-sizing: border-box;
@@ -39,7 +38,10 @@ $breakpoint-sm: 600px;
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: linear-gradient(to top, var(--home-hero-overlay), transparent 120%);
+    // Wash: dark on the left behind the text, fading to the right, plus a bottom shade.
+    background:
+      linear-gradient(90deg, #1c1c1cfa 0%, #1c1c1cdb 43%, #1c1c1c47 76%),
+      linear-gradient(#0000 58%, #1c1c1cb3 100%);
   }
 
   &__inner {
@@ -50,6 +52,15 @@ $breakpoint-sm: 600px;
 
   &__content {
     max-width: 48rem;
+  }
+
+  // Optional logo image above the title.
+  &__logo {
+    display: block;
+    width: 500px;
+    max-width: 100%;
+    height: auto;
+    margin-bottom: 2rem;
   }
 
   &__title {

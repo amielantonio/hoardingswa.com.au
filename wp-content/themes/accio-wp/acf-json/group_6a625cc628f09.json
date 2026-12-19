@@ -84,7 +84,7 @@
         },
         {
             "aria-label": "",
-            "instructions": "Optional. Google Maps link for the address. Leave empty to show the address as plain text.",
+            "instructions": "Optional. Google Maps link for the address. Leave empty to link to a Google Maps search for the address.",
             "required": 0,
             "conditional_logic": 0,
             "wrapper": {
@@ -99,6 +99,129 @@
             "default_value": "",
             "allow_in_bindings": 0,
             "placeholder": "https://maps.google.com/..."
+        },
+        {
+            "aria-label": "",
+            "instructions": "",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_tab_header",
+            "label": "Header",
+            "name": "",
+            "type": "tab",
+            "placement": "top",
+            "endpoint": 0,
+            "selected": 0
+        },
+        {
+            "aria-label": "",
+            "instructions": "Phone icon at the end of the main navigation. Uses the Phone number on the Contact tab; hovering shows “Call: <number>”.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_header_show_phone",
+            "label": "Show call icon",
+            "name": "header_show_phone",
+            "type": "true_false",
+            "default_value": 1,
+            "ui": 1,
+            "message": "",
+            "allow_in_bindings": 0,
+            "ui_on_text": "",
+            "ui_off_text": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Form shortcode shown in the Request a Quote drawer, e.g. [ninja_form id=2]. Leave empty to hide the button.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_header_quote_form",
+            "label": "Quote form",
+            "name": "header_quote_form",
+            "type": "text",
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "[ninja_form id=2]",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Leave empty for Request a Quote.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_header_quote_label",
+            "label": "Button label",
+            "name": "header_quote_label",
+            "type": "text",
+            "default_value": "",
+            "maxlength": 40,
+            "allow_in_bindings": 0,
+            "placeholder": "Request a Quote",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Heading at the top of the drawer. Leave empty to use the button label.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "50",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_header_quote_title",
+            "label": "Drawer title",
+            "name": "header_quote_title",
+            "type": "text",
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "placeholder": "",
+            "prepend": "",
+            "append": ""
+        },
+        {
+            "aria-label": "",
+            "instructions": "Optional short text under the drawer title.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "key": "field_starter_site_header_quote_text",
+            "label": "Drawer text",
+            "name": "header_quote_text",
+            "type": "textarea",
+            "default_value": "",
+            "maxlength": "",
+            "rows": 3,
+            "new_lines": "",
+            "allow_in_bindings": 0,
+            "placeholder": ""
         },
         {
             "aria-label": "",
@@ -265,5 +388,5 @@
     "display_title": "",
     "enable_acf_abilities": 1,
     "ai_description": "",
-    "modified": 1797638400
+    "modified": 1797984000
 }

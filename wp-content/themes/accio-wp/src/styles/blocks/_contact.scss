@@ -28,8 +28,6 @@ $contact-tablet: 1024px;
     justify-content: space-between;
     align-items: start;
     gap: 4rem;
-    max-width: var(--wp--style--global--wide-size, 1530px);
-    margin-inline: auto;
 
     @media (max-width: $contact-tablet) {
       grid-template-columns: minmax(0, 1fr);

@@ -5,7 +5,8 @@
  *
  * Fields: acf-json/group_starter_contact_block.json (+ Section: Borders).
  * Phone, email and address come from Site Options > Contact
- * (office_contact, site_email, office_address, office_map_url).
+ * (office_contact, site_email, office_address, office_map_url). Without a map
+ * link, the address opens a Google Maps search for it.
  * The form is any shortcode (Ninja Forms: [ninja_form id=1]); in the editor it is
  * only named, not rendered.
  *
@@ -67,10 +68,14 @@ if ( '' !== $siteEmail ) {
 
 $officeAddress = $siteOption( 'office_address' );
 if ( '' !== $officeAddress ) {
+	// Site Options map link, else a Google Maps search for the address.
+	$mapUrl = esc_url_raw( $siteOption( 'office_map_url' ) );
+	$mapUrl = '' !== $mapUrl ? $mapUrl : 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $officeAddress );
+
 	$contacts[] = array(
 		'label'     => '' !== $addressLabel ? $addressLabel : __( 'Address', 'starter' ),
 		'value'     => $officeAddress,
-		'href'      => esc_url_raw( $siteOption( 'office_map_url' ) ),
+		'href'      => $mapUrl,
 		'iconSvg'   => Icons::svg( 'pin' ),
 		'highlight' => false,
 		'external'  => true,

@@ -15,8 +15,6 @@ $pl-tablet: 1024px;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     column-gap: clamp(3rem, 6vw, 100px);
     align-items: center;
-    max-width: 1440px;
-    margin-inline: auto;
   }
 
   &__media {

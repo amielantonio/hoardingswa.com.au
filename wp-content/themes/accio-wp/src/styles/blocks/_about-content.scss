@@ -1,0 +1,196 @@
+// About Content block: blocks/about-content/render.php + src/frontend/components/AboutContent.vue
+// Background: .about-content--light (default) | --white | --dark
+//
+//   | EYEBROW          | Large statement, wrapping over          |
+//   |                  | two or three lines.                     |
+//   |───────────────────────────────────────────────────────────|  1px rule
+//   | 01               | Row heading                             |
+//   |                  | Text, max 780px wide                    |
+//   |                  | Button (one of the three designs)       |
+//   |───────────────────────────────────────────────────────────|
+//   | 02               | …                                       |
+//     ~27.6%             rest
+
+$about-tablet: 1024px;
+$about-mobile: 720px;
+
+.about-content {
+  --about-bg: var(--lighter-gray);
+  --about-title: var(--charcoal);
+  --about-text: var(--dark-gray);
+  --about-rule: rgb(28 28 28 / 0.12);
+
+  box-sizing: border-box; // Tailwind preflight is off.
+  position: relative;
+  margin-block: 0;
+  padding: 88px 5vw 0;
+  background-color: var(--about-bg);
+  color: var(--about-text);
+
+  &--white {
+    --about-bg: var(--white);
+  }
+
+  &--dark {
+    --about-bg: var(--charcoal);
+    --about-title: var(--white);
+    --about-text: rgb(255 255 255 / 0.6);
+    --about-rule: rgb(255 255 255 / 0.12);
+  }
+
+  // Shared two-column grid: label | content.
+  &__intro,
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(0, 27.6fr) minmax(0, 72.4fr);
+    align-items: start;
+  }
+
+  &__intro {
+    padding-bottom: 111px;
+  }
+
+  &__eyebrow,
+  &__number {
+    grid-column: 1;
+    margin: 0;
+    color: var(--yellow);
+    font-weight: 700;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  &__eyebrow {
+    padding-top: 4px;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  // The statement starts a little right of the row headings, as in the design.
+  &__title {
+    grid-column: 2;
+    margin: 0 0 0 3%;
+    color: var(--about-title);
+    font-size: clamp(44px, 5.7vw, 110px);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.07em;
+  }
+
+  &__island {
+    display: block;
+  }
+
+  &__rows {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__row {
+    margin: 0;
+    padding: 72px 0 77px;
+    border-top: 1px solid var(--about-rule);
+  }
+
+  &__number {
+    padding-top: 0;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+  }
+
+  &__body {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  // Wraps like the design: "Construction Hoardings and / Temporary Fencing Across WA".
+  &__heading {
+    color: var(--about-title);
+    letter-spacing: -.055em;
+    max-width: 920px;
+    margin: 0 0 32px;
+    font-size: clamp(34px, 4.2vw, 62px);
+    font-weight: 600;
+    line-height: 1.02;
+  }
+
+  &__text {
+    max-width: 780px;
+    margin-top: 35px;
+    font-size: 15px;
+    line-height: 27px;
+
+    > :first-child {
+      margin-top: 0;
+    }
+
+    > :last-child {
+      margin-bottom: 0;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 18px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  &__actions {
+    margin-top: 32px;
+  }
+
+  @media (max-width: $about-tablet) {
+    &__intro,
+    &__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+    }
+
+    &__title {
+      margin-left: 0;
+    }
+  }
+
+  @media (max-width: $about-mobile) {
+    padding-top: 64px;
+
+    &__intro,
+    &__row {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 16px;
+    }
+
+    &__title,
+    &__body {
+      grid-column: 1;
+    }
+
+    &__eyebrow,
+    &__number {
+      padding-top: 0;
+    }
+
+    &__intro {
+      padding-bottom: 56px;
+    }
+
+    &__row {
+      padding: 48px 0 56px;
+    }
+  }
+}
+
+.about-content-placeholder {
+  margin: 0;
+  padding: 24px;
+  border: 1px dashed var(--dark-gray);
+  color: var(--dark-gray);
+  font-size: 14px;
+}

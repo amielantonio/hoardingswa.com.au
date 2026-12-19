@@ -3,6 +3,9 @@ import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 // Rendered by blocks/site-header/render.php, which outputs the same markup as a fallback.
 // Styles: src/styles/blocks/_site-header.scss
+// phone.iconSvg is theme constant markup from inc/Core/Icons.php.
+// The quote button opens the drawer <dialog> rendered after the header in PHP, through the
+// HTML command attributes; src/frontend/drawers.ts covers browsers without them.
 
 interface MenuItem {
   id: number;
@@ -20,6 +23,8 @@ const props = defineProps<{
   isSolid?: boolean;
   logo: { src: string; width: number; height: number } | null;
   items: MenuItem[];
+  phone?: { label: string; href: string; iconSvg: string } | null;
+  quote?: { id: string; label: string } | null;
 }>();
 
 const scrolled = ref(false);
@@ -150,6 +155,30 @@ const linkAttrs = (item: MenuItem) => ({
               }}</a>
             </li>
           </ul>
+
+          <div v-if="phone || quote" class="site-nav__actions">
+            <a v-if="phone" class="site-nav__call" :href="phone.href">
+              <!-- eslint-disable-next-line vue/no-v-html -- theme constant SVG from inc/Core/Icons.php -->
+              <span class="site-nav__call-icon" v-html="phone.iconSvg" />
+              <span class="sr-only">Call: {{ phone.label }}</span>
+              <span class="site-nav__tooltip" aria-hidden="true">Call: {{ phone.label }}</span>
+            </a>
+
+            <div v-if="quote" class="site-nav__quote">
+              <button
+                class="btn btn--primary btn--sm"
+                type="button"
+                :commandfor="quote.id"
+                command="show-modal"
+                aria-haspopup="dialog"
+                :aria-controls="quote.id"
+                :data-drawer-open="quote.id"
+                @click="closeAll"
+              >
+                <span class="btn__label">{{ quote.label }}</span>
+              </button>
+            </div>
+          </div>
         </nav>
       </template>
     </div>

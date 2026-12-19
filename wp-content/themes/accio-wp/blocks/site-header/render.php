@@ -8,6 +8,12 @@
  * src/frontend/components/SiteHeader.vue; the markup below is the same as its
  * output. Submenus open on click of the + button (needs JS).
  *
+ * The end of the nav has a call icon (tooltip "Call: <number>") and a Request a Quote
+ * button that opens the quote drawer: a modal <dialog> after the header, holding the
+ * form shortcode. Opening and closing use the HTML command attributes (no JS needed),
+ * with a fallback in src/frontend/drawers.ts. Styles: src/styles/blocks/_quote-drawer.scss.
+ * button, both from Site Options > Header (phone number from the Contact tab).
+ *
  * @var array  $block      Block settings and attributes.
  * @var string $content    Inner content (unused).
  * @var bool   $is_preview True in the editor.
@@ -15,6 +21,7 @@
  */
 
 
+use Starter\Core\Icons;
 use Starter\Core\Menu;
 
 defined( 'ABSPATH' ) || exit;
@@ -43,6 +50,30 @@ if ( $logoId ) {
 
 $items = Menu::tree( 'primary' );
 
+// Call icon: the phone number from Site Options > Contact, unless turned off.
+$headerPhone  = null;
+$phoneNumber  = trim( (string) get_field( 'office_contact', 'option' ) );
+$showPhoneRaw = get_field( 'header_show_phone', 'option' );
+if ( '' !== $phoneNumber && ( null === $showPhoneRaw || (bool) $showPhoneRaw ) ) {
+	$headerPhone = array(
+		'label'   => $phoneNumber,
+		'href'    => 'tel:' . preg_replace( '/[^0-9+]/', '', $phoneNumber ),
+		'iconSvg' => Icons::svg( 'phone' ),
+	);
+}
+
+// Request a Quote drawer: shown only when a form shortcode is set.
+$quoteForm   = trim( (string) get_field( 'header_quote_form', 'option' ) );
+$quoteLabel  = trim( (string) get_field( 'header_quote_label', 'option' ) );
+$quoteLabel  = '' !== $quoteLabel ? $quoteLabel : __( 'Request a Quote', 'starter' );
+$quoteTitle  = trim( (string) get_field( 'header_quote_title', 'option' ) );
+$quoteTitle  = '' !== $quoteTitle ? $quoteTitle : $quoteLabel;
+$quoteText   = trim( (string) get_field( 'header_quote_text', 'option' ) );
+$quoteDrawer = '' !== $quoteForm ? array(
+	'id'    => 'quote-drawer',
+	'label' => $quoteLabel,
+) : null;
+
 $islandProps = array(
 	'siteName' => $siteName,
 	'homeUrl'  => esc_url_raw( $homeUrl ),
@@ -50,6 +81,8 @@ $islandProps = array(
 	'isSolid'  => $isSolid,
 	'logo'     => $logo,
 	'items'    => $items,
+	'phone'    => $headerPhone,
+	'quote'    => $quoteDrawer,
 );
 ?>
 <div <?php echo get_block_wrapper_attributes(); // phpcs:ignore WordPress.Security.EscapeOutput ?> data-vue="SiteHeader" data-props="<?php echo esc_attr( wp_json_encode( $islandProps ) ); ?>">
@@ -103,6 +136,34 @@ $islandProps = array(
 							</li>
 						<?php endforeach; ?>
 					</ul>
+
+					<?php if ( $headerPhone || $quoteDrawer ) : ?>
+						<div class="site-nav__actions">
+							<?php if ( $headerPhone ) : ?>
+								<?php /* translators: %s: phone number. */ ?>
+								<?php $callLabel = sprintf( __( 'Call: %s', 'starter' ), $headerPhone['label'] ); ?>
+								<a class="site-nav__call" href="<?php echo esc_url( $headerPhone['href'], array( 'tel' ) ); ?>">
+									<span class="site-nav__call-icon"><?php echo $headerPhone['iconSvg']; // phpcs:ignore WordPress.Security.EscapeOutput -- Theme constant SVG from inc/Core/Icons.php. ?></span>
+									<span class="sr-only"><?php echo esc_html( $callLabel ); ?></span>
+									<span class="site-nav__tooltip" aria-hidden="true"><?php echo esc_html( $callLabel ); ?></span>
+								</a>
+							<?php endif; ?>
+
+							<?php if ( $quoteDrawer ) : ?>
+								<div class="site-nav__quote">
+									<button
+										class="btn btn--primary btn--sm"
+										type="button"
+										commandfor="<?php echo esc_attr( $quoteDrawer['id'] ); ?>"
+										command="show-modal"
+										aria-haspopup="dialog"
+										aria-controls="<?php echo esc_attr( $quoteDrawer['id'] ); ?>"
+										data-drawer-open="<?php echo esc_attr( $quoteDrawer['id'] ); ?>"
+									><span class="btn__label"><?php echo esc_html( $quoteDrawer['label'] ); ?></span></button>
+								</div>
+							<?php endif; ?>
+						</div>
+					<?php endif; ?>
 				</nav>
 			<?php endif; ?>
 		</div>
@@ -111,3 +172,40 @@ $islandProps = array(
 		<div class="site-header-spacer" aria-hidden="true"></div>
 	<?php endif; ?>
 </div>
+
+<?php if ( $quoteDrawer ) : ?>
+	<?php // Outside the Vue island: the form HTML comes from the shortcode and its own scripts. ?>
+	<dialog
+		id="<?php echo esc_attr( $quoteDrawer['id'] ); ?>"
+		class="quote-drawer"
+		aria-labelledby="<?php echo esc_attr( $quoteDrawer['id'] . '-title' ); ?>"
+		closedby="any"
+	>
+		<div class="quote-drawer__panel">
+			<header class="quote-drawer__header">
+				<h2 class="quote-drawer__title" id="<?php echo esc_attr( $quoteDrawer['id'] . '-title' ); ?>"><?php echo esc_html( $quoteTitle ); ?></h2>
+				<button
+					class="quote-drawer__close"
+					type="button"
+					commandfor="<?php echo esc_attr( $quoteDrawer['id'] ); ?>"
+					command="close"
+					data-drawer-close
+				>
+					<span class="sr-only"><?php esc_html_e( 'Close', 'starter' ); ?></span>
+				</button>
+			</header>
+
+			<?php if ( '' !== $quoteText ) : ?>
+				<p class="quote-drawer__text"><?php echo esc_html( $quoteText ); ?></p>
+			<?php endif; ?>
+
+			<div class="quote-drawer__form">
+				<?php if ( $is_preview ) : ?>
+					<p><?php echo esc_html( $quoteForm ); ?></p>
+				<?php else : ?>
+					<?php echo do_shortcode( $quoteForm ); // phpcs:ignore WordPress.Security.EscapeOutput -- Form plugin output. ?>
+				<?php endif; ?>
+			</div>
+		</div>
+	</dialog>
+<?php endif; ?>
